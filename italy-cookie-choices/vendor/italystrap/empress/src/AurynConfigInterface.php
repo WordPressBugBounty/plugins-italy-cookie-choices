@@ -5,17 +5,10 @@ namespace ItalyCookieChoices\Vendor\ItalyStrap\Empress;
 
 interface AurynConfigInterface
 {
-    /**
-     * @return void
-     */
-    public function apply();
+    public function apply(): void;
     /**
      * @param class-string|Extension ...$extensions
-     * @return void
      */
-    public function extend(...$extensions);
-    /**
-     * @return void
-     */
-    public function walk(string $key, callable $callback);
+    public function extend(string|Extension ...$extensions): void;
+    public function walk(string $key, callable $callback): void;
 }

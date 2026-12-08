@@ -4,11 +4,10 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
+class ComposerStaticInita7f7610fd52ab39e59a9ac59efe46e73
 {
     public static $files = array (
         '287955b017905d449a1b12272ea13121' => __DIR__ . '/..' . '/italystrap/finder/functions/autoload.php',
-        'b2fa494df080c1f82c19e3e376ab6e64' => __DIR__ . '/..' . '/italystrap/empress/namespace-bc-aliases.php',
         '19cebbfbcfcdcbcf2d3f54eda92c5974' => __DIR__ . '/..' . '/italystrap/event/namespace-bc-aliases.php',
         '215977b8b38e7164125abec5a7ca1930' => __DIR__ . '/..' . '/italystrap/view/functions/autoload.php',
     );
@@ -16,10 +15,12 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
     public static $prefixLengthsPsr4 = array (
         'I' =>
         array (
-            'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\' => 48,
+            'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\' => 42,
             'ItalyCookieChoices\\Vendor\\Psr\\Log\\' => 34,
             'ItalyCookieChoices\\Vendor\\Psr\\EventDispatcher\\' => 46,
             'ItalyCookieChoices\\Vendor\\Psr\\Container\\' => 40,
+            'ItalyCookieChoices\\Vendor\\Psr\\Clock\\' => 36,
+            'ItalyCookieChoices\\Vendor\\Psr\\Cache\\' => 36,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\View\\' => 42,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Storage\\' => 45,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\PsrDispatcher\\' => 51,
@@ -27,17 +28,20 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Finder\\' => 44,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Event\\' => 43,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\' => 45,
+            'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\' => 42,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\' => 44,
+            'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\' => 43,
             'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\' => 43,
+            'ItalyCookieChoices\\Vendor\\Fig\\Cache\\' => 36,
             'ItalyCookieChoices\\Vendor\\Auryn\\' => 32,
             'ItalyCookieChoices\\' => 19,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\' =>
+        'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\' =>
         array (
-            0 => __DIR__ . '/..' . '/webimpress/safe-writer/src',
+            0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
         'ItalyCookieChoices\\Vendor\\Psr\\Log\\' =>
         array (
@@ -51,14 +55,23 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
+        'ItalyCookieChoices\\Vendor\\Psr\\Clock\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/psr/clock/src',
+        ),
+        'ItalyCookieChoices\\Vendor\\Psr\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/psr/cache/src',
+        ),
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\View\\' =>
         array (
             0 => __DIR__ . '/..' . '/italystrap/view/src',
         ),
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Storage\\' =>
         array (
-            0 => __DIR__ . '/..' . '/italystrap/storage/src',
-            1 => __DIR__ . '/..' . '/italystrap/common/storage',
+            0 => __DIR__ . '/..' . '/italystrap/cache/storage',
+            1 => __DIR__ . '/..' . '/italystrap/storage/src',
+            2 => __DIR__ . '/..' . '/italystrap/common/storage',
         ),
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\PsrDispatcher\\' =>
         array (
@@ -80,13 +93,25 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         array (
             0 => __DIR__ . '/..' . '/italystrap/empress/src',
         ),
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/italystrap/cron/src',
+        ),
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\' =>
         array (
             0 => __DIR__ . '/..' . '/italystrap/config/src',
         ),
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/italystrap/cache/src',
+        ),
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\' =>
         array (
             0 => __DIR__ . '/..' . '/italystrap/asset/src',
+        ),
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/fig/cache-util/src',
         ),
         'ItalyCookieChoices\\Vendor\\Auryn\\' =>
         array (
@@ -169,6 +194,7 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Consent\\Domain\\PolicyVersion' => __DIR__ . '/../..' . '/src/Consent/Domain/PolicyVersion.php',
         'ItalyCookieChoices\\Consent\\Infrastructure\\CookieConsentRepository' => __DIR__ . '/../..' . '/src/Consent/Infrastructure/CookieConsentRepository.php',
         'ItalyCookieChoices\\Consent\\Infrastructure\\CookieConsentStorage' => __DIR__ . '/../..' . '/src/Consent/Infrastructure/CookieConsentStorage.php',
+        'ItalyCookieChoices\\Consent\\Infrastructure\\ScanConsentRepository' => __DIR__ . '/../..' . '/src/Consent/Infrastructure/ScanConsentRepository.php',
         'ItalyCookieChoices\\Consent\\Module' => __DIR__ . '/../..' . '/src/Consent/Module.php',
         'ItalyCookieChoices\\Consent\\UI\\AcceptButtonShortcode' => __DIR__ . '/../..' . '/src/Consent/UI/AcceptButtonShortcode.php',
         'ItalyCookieChoices\\Consent\\UI\\Banner' => __DIR__ . '/../..' . '/src/Consent/UI/Banner.php',
@@ -199,6 +225,7 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Cookies\\Application\\CookieSetting' => __DIR__ . '/../..' . '/src/Cookies/Application/CookieSetting.php',
         'ItalyCookieChoices\\Cookies\\Application\\CookieTableFactory' => __DIR__ . '/../..' . '/src/Cookies/Application/CookieTableFactory.php',
         'ItalyCookieChoices\\Cookies\\Application\\PresetCookies' => __DIR__ . '/../..' . '/src/Cookies/Application/PresetCookies.php',
+        'ItalyCookieChoices\\Cookies\\Application\\SiteCookies' => __DIR__ . '/../..' . '/src/Cookies/Application/SiteCookies.php',
         'ItalyCookieChoices\\Cookies\\Domain\\Cookie' => __DIR__ . '/../..' . '/src/Cookies/Domain/Cookie.php',
         'ItalyCookieChoices\\Cookies\\Domain\\CookieTable' => __DIR__ . '/../..' . '/src/Cookies/Domain/CookieTable.php',
         'ItalyCookieChoices\\Cookies\\Module' => __DIR__ . '/../..' . '/src/Cookies/Module.php',
@@ -206,9 +233,11 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Cookies\\UI\\CookieTableBlock' => __DIR__ . '/../..' . '/src/Cookies/UI/CookieTableBlock.php',
         'ItalyCookieChoices\\Cookies\\UI\\CookieTableRenderer' => __DIR__ . '/../..' . '/src/Cookies/UI/CookieTableRenderer.php',
         'ItalyCookieChoices\\Cookies\\UI\\CookieTableShortcode' => __DIR__ . '/../..' . '/src/Cookies/UI/CookieTableShortcode.php',
+        'ItalyCookieChoices\\Cookies\\UI\\SiteCookieAbility' => __DIR__ . '/../..' . '/src/Cookies/UI/SiteCookieAbility.php',
         'ItalyCookieChoices\\Dashboard\\Module' => __DIR__ . '/../..' . '/src/Dashboard/Module.php',
         'ItalyCookieChoices\\Dashboard\\UI\\DashboardWidget' => __DIR__ . '/../..' . '/src/Dashboard/UI/DashboardWidget.php',
         'ItalyCookieChoices\\Dashboard\\UI\\SiteStatus' => __DIR__ . '/../..' . '/src/Dashboard/UI/SiteStatus.php',
+        'ItalyCookieChoices\\Dashboard\\UI\\StatusAbility' => __DIR__ . '/../..' . '/src/Dashboard/UI/StatusAbility.php',
         'ItalyCookieChoices\\I18n\\TextDomain' => __DIR__ . '/../..' . '/src/I18n/TextDomain.php',
         'ItalyCookieChoices\\Integrations\\Application\\BuildingConsentMode' => __DIR__ . '/../..' . '/src/Integrations/Application/BuildingConsentMode.php',
         'ItalyCookieChoices\\Integrations\\Application\\BuildingWpConsentApi' => __DIR__ . '/../..' . '/src/Integrations/Application/BuildingWpConsentApi.php',
@@ -221,6 +250,7 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Integrations\\Domain\\WpConsentCategory' => __DIR__ . '/../..' . '/src/Integrations/Domain/WpConsentCategory.php',
         'ItalyCookieChoices\\Integrations\\Module' => __DIR__ . '/../..' . '/src/Integrations/Module.php',
         'ItalyCookieChoices\\Integrations\\UI\\AdvancedConsentMode' => __DIR__ . '/../..' . '/src/Integrations/UI/AdvancedConsentMode.php',
+        'ItalyCookieChoices\\Integrations\\UI\\AmazonConsentScript' => __DIR__ . '/../..' . '/src/Integrations/UI/AmazonConsentScript.php',
         'ItalyCookieChoices\\Integrations\\UI\\ConsentModeScript' => __DIR__ . '/../..' . '/src/Integrations/UI/ConsentModeScript.php',
         'ItalyCookieChoices\\Integrations\\UI\\MicrosoftConsentScript' => __DIR__ . '/../..' . '/src/Integrations/UI/MicrosoftConsentScript.php',
         'ItalyCookieChoices\\Integrations\\UI\\TrackingTags' => __DIR__ . '/../..' . '/src/Integrations/UI/TrackingTags.php',
@@ -231,10 +261,15 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Legacy\\DeprecatedEventNames' => __DIR__ . '/../..' . '/src/Legacy/DeprecatedEventNames.php',
         'ItalyCookieChoices\\Migration\\Application\\BuildingMigrationSources' => __DIR__ . '/../..' . '/src/Migration/Application/BuildingMigrationSources.php',
         'ItalyCookieChoices\\Migration\\Application\\Conversions' => __DIR__ . '/../..' . '/src/Migration/Application/Conversions.php',
+        'ItalyCookieChoices\\Migration\\Application\\CookieLifetime' => __DIR__ . '/../..' . '/src/Migration/Application/CookieLifetime.php',
+        'ItalyCookieChoices\\Migration\\Application\\KnownCookies' => __DIR__ . '/../..' . '/src/Migration/Application/KnownCookies.php',
         'ItalyCookieChoices\\Migration\\Application\\Migrate' => __DIR__ . '/../..' . '/src/Migration/Application/Migrate.php',
         'ItalyCookieChoices\\Migration\\Application\\MigrationSources' => __DIR__ . '/../..' . '/src/Migration/Application/MigrationSources.php',
+        'ItalyCookieChoices\\Migration\\Application\\TagIds' => __DIR__ . '/../..' . '/src/Migration/Application/TagIds.php',
         'ItalyCookieChoices\\Migration\\Domain\\ImportedSettings' => __DIR__ . '/../..' . '/src/Migration/Domain/ImportedSettings.php',
         'ItalyCookieChoices\\Migration\\Domain\\MigrationSource' => __DIR__ . '/../..' . '/src/Migration/Domain/MigrationSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\BeautifulCookieConsent\\BeautifulCookieConsentSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/BeautifulCookieConsent/BeautifulCookieConsentSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\BeautifulCookieConsent\\BeautifulCookieConsentStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/BeautifulCookieConsent/BeautifulCookieConsentStorage.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\Borlabs\\BorlabsServices' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Borlabs/BorlabsServices.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\Borlabs\\BorlabsSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Borlabs/BorlabsSource.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\Borlabs\\BorlabsStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Borlabs/BorlabsStorage.php',
@@ -243,6 +278,8 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Migration\\Infrastructure\\Complianz\\ComplianzServices' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Complianz/ComplianzServices.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\Complianz\\ComplianzSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Complianz/ComplianzSource.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\Complianz\\ComplianzStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/Complianz/ComplianzStorage.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\CookieAdmin\\CookieAdminSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieAdmin/CookieAdminSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\CookieAdmin\\CookieAdminStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieAdmin/CookieAdminStorage.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\CookieNotice\\CookieNoticeSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieNotice/CookieNoticeSource.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\CookieNotice\\CookieNoticeStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieNotice/CookieNoticeStorage.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\CookieYes\\CookieYesBanner' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieYes/CookieYesBanner.php',
@@ -252,12 +289,24 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Migration\\Infrastructure\\CookieYes\\CookieYesStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/CookieYes/CookieYesStorage.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\GdprCookieCompliance\\GdprCookieComplianceSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/GdprCookieCompliance/GdprCookieComplianceSource.php',
         'ItalyCookieChoices\\Migration\\Infrastructure\\GdprCookieCompliance\\GdprCookieComplianceStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/GdprCookieCompliance/GdprCookieComplianceStorage.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\MyAgilePrivacy\\MyAgilePrivacySource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacySource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\MyAgilePrivacy\\MyAgilePrivacyStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacyStorage.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\RealCookieBanner\\RealCookieBannerServices' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerServices.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\RealCookieBanner\\RealCookieBannerSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\RealCookieBanner\\RealCookieBannerStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerStorage.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\SureCookie\\SureCookieServices' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/SureCookie/SureCookieServices.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\SureCookie\\SureCookieSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/SureCookie/SureCookieSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\SureCookie\\SureCookieStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/SureCookie/SureCookieStorage.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\UnregisteredContent' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/UnregisteredContent.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\WpConsent\\WpConsentSource' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/WpConsent/WpConsentSource.php',
+        'ItalyCookieChoices\\Migration\\Infrastructure\\WpConsent\\WpConsentStorage' => __DIR__ . '/../..' . '/src/Migration/Infrastructure/WpConsent/WpConsentStorage.php',
         'ItalyCookieChoices\\Migration\\Module' => __DIR__ . '/../..' . '/src/Migration/Module.php',
         'ItalyCookieChoices\\Migration\\UI\\Cli\\Commands\\MigrateCommand' => __DIR__ . '/../..' . '/src/Migration/UI/Cli/Commands/MigrateCommand.php',
         'ItalyCookieChoices\\Migration\\UI\\Cli\\Handlers\\MigrateSettings' => __DIR__ . '/../..' . '/src/Migration/UI/Cli/Handlers/MigrateSettings.php',
         'ItalyCookieChoices\\Migration\\UI\\Cli\\MigrationExitCode' => __DIR__ . '/../..' . '/src/Migration/UI/Cli/MigrationExitCode.php',
         'ItalyCookieChoices\\Migration\\UI\\DismissedSources' => __DIR__ . '/../..' . '/src/Migration/UI/DismissedSources.php',
         'ItalyCookieChoices\\Migration\\UI\\ImportSummary' => __DIR__ . '/../..' . '/src/Migration/UI/ImportSummary.php',
+        'ItalyCookieChoices\\Migration\\UI\\MigrationAbilities' => __DIR__ . '/../..' . '/src/Migration/UI/MigrationAbilities.php',
         'ItalyCookieChoices\\Migration\\UI\\MigrationEndpoint' => __DIR__ . '/../..' . '/src/Migration/UI/MigrationEndpoint.php',
         'ItalyCookieChoices\\Migration\\UI\\MigrationNotice' => __DIR__ . '/../..' . '/src/Migration/UI/MigrationNotice.php',
         'ItalyCookieChoices\\Module' => __DIR__ . '/../..' . '/src/Module.php',
@@ -283,29 +332,42 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Multilingual\\UI\\SiteTextsEndpoint' => __DIR__ . '/../..' . '/src/Multilingual/UI/SiteTextsEndpoint.php',
         'ItalyCookieChoices\\PluginLoaded' => __DIR__ . '/../..' . '/src/PluginLoaded.php',
         'ItalyCookieChoices\\RestApi' => __DIR__ . '/../..' . '/src/RestApi.php',
+        'ItalyCookieChoices\\RestHandler' => __DIR__ . '/../..' . '/src/RestHandler.php',
+        'ItalyCookieChoices\\RestRoutes' => __DIR__ . '/../..' . '/src/RestRoutes.php',
+        'ItalyCookieChoices\\Scan\\Application\\AssistantUsage' => __DIR__ . '/../..' . '/src/Scan/Application/AssistantUsage.php',
         'ItalyCookieChoices\\Scan\\Application\\PageAnalyzer' => __DIR__ . '/../..' . '/src/Scan/Application/PageAnalyzer.php',
         'ItalyCookieChoices\\Scan\\Application\\PageFetcher' => __DIR__ . '/../..' . '/src/Scan/Application/PageFetcher.php',
+        'ItalyCookieChoices\\Scan\\Application\\ScanAssistant' => __DIR__ . '/../..' . '/src/Scan/Application/ScanAssistant.php',
         'ItalyCookieChoices\\Scan\\Application\\ScanReports' => __DIR__ . '/../..' . '/src/Scan/Application/ScanReports.php',
         'ItalyCookieChoices\\Scan\\Application\\ScanSchedule' => __DIR__ . '/../..' . '/src/Scan/Application/ScanSchedule.php',
         'ItalyCookieChoices\\Scan\\Application\\ScanTargets' => __DIR__ . '/../..' . '/src/Scan/Application/ScanTargets.php',
+        'ItalyCookieChoices\\Scan\\Application\\ScanTokens' => __DIR__ . '/../..' . '/src/Scan/Application/ScanTokens.php',
         'ItalyCookieChoices\\Scan\\Application\\ScheduledScan' => __DIR__ . '/../..' . '/src/Scan/Application/ScheduledScan.php',
+        'ItalyCookieChoices\\Scan\\Application\\ServerCookies' => __DIR__ . '/../..' . '/src/Scan/Application/ServerCookies.php',
         'ItalyCookieChoices\\Scan\\Application\\SiteScanner' => __DIR__ . '/../..' . '/src/Scan/Application/SiteScanner.php',
+        'ItalyCookieChoices\\Scan\\Application\\TextGenerator' => __DIR__ . '/../..' . '/src/Scan/Application/TextGenerator.php',
         'ItalyCookieChoices\\Scan\\Domain\\Findings' => __DIR__ . '/../..' . '/src/Scan/Domain/Findings.php',
         'ItalyCookieChoices\\Scan\\Domain\\Frequency' => __DIR__ . '/../..' . '/src/Scan/Domain/Frequency.php',
         'ItalyCookieChoices\\Scan\\Domain\\Report' => __DIR__ . '/../..' . '/src/Scan/Domain/Report.php',
         'ItalyCookieChoices\\Scan\\Domain\\Schedule' => __DIR__ . '/../..' . '/src/Scan/Domain/Schedule.php',
         'ItalyCookieChoices\\Scan\\Domain\\Selection' => __DIR__ . '/../..' . '/src/Scan/Domain/Selection.php',
         'ItalyCookieChoices\\Scan\\Domain\\Targets' => __DIR__ . '/../..' . '/src/Scan/Domain/Targets.php',
+        'ItalyCookieChoices\\Scan\\Infrastructure\\AiClientTextGenerator' => __DIR__ . '/../..' . '/src/Scan/Infrastructure/AiClientTextGenerator.php',
         'ItalyCookieChoices\\Scan\\Infrastructure\\LoopbackFetcher' => __DIR__ . '/../..' . '/src/Scan/Infrastructure/LoopbackFetcher.php',
         'ItalyCookieChoices\\Scan\\Module' => __DIR__ . '/../..' . '/src/Scan/Module.php',
+        'ItalyCookieChoices\\Scan\\UI\\AssistantEndpoint' => __DIR__ . '/../..' . '/src/Scan/UI/AssistantEndpoint.php',
         'ItalyCookieChoices\\Scan\\UI\\Cli\\Commands\\ScanCommand' => __DIR__ . '/../..' . '/src/Scan/UI/Cli/Commands/ScanCommand.php',
         'ItalyCookieChoices\\Scan\\UI\\Cli\\Handlers\\ScanSite' => __DIR__ . '/../..' . '/src/Scan/UI/Cli/Handlers/ScanSite.php',
         'ItalyCookieChoices\\Scan\\UI\\Cli\\Middlewares\\ResolveTargets' => __DIR__ . '/../..' . '/src/Scan/UI/Cli/Middlewares/ResolveTargets.php',
         'ItalyCookieChoices\\Scan\\UI\\Cli\\ScanExitCode' => __DIR__ . '/../..' . '/src/Scan/UI/Cli/ScanExitCode.php',
+        'ItalyCookieChoices\\Scan\\UI\\CookieRecorder' => __DIR__ . '/../..' . '/src/Scan/UI/CookieRecorder.php',
+        'ItalyCookieChoices\\Scan\\UI\\FrameScanEndpoint' => __DIR__ . '/../..' . '/src/Scan/UI/FrameScanEndpoint.php',
+        'ItalyCookieChoices\\Scan\\UI\\ScanAbilities' => __DIR__ . '/../..' . '/src/Scan/UI/ScanAbilities.php',
         'ItalyCookieChoices\\Scan\\UI\\ScanCron' => __DIR__ . '/../..' . '/src/Scan/UI/ScanCron.php',
         'ItalyCookieChoices\\Scan\\UI\\ScanEndpoint' => __DIR__ . '/../..' . '/src/Scan/UI/ScanEndpoint.php',
         'ItalyCookieChoices\\Scan\\UI\\ScanMailer' => __DIR__ . '/../..' . '/src/Scan/UI/ScanMailer.php',
         'ItalyCookieChoices\\Scan\\UI\\ScanNotice' => __DIR__ . '/../..' . '/src/Scan/UI/ScanNotice.php',
+        'ItalyCookieChoices\\Scan\\UI\\ScanRequest' => __DIR__ . '/../..' . '/src/Scan/UI/ScanRequest.php',
         'ItalyCookieChoices\\Scan\\UI\\ScheduleData' => __DIR__ . '/../..' . '/src/Scan/UI/ScheduleData.php',
         'ItalyCookieChoices\\Scan\\UI\\ScheduleEndpoint' => __DIR__ . '/../..' . '/src/Scan/UI/ScheduleEndpoint.php',
         'ItalyCookieChoices\\Settings\\LegacySnippets' => __DIR__ . '/../..' . '/src/Settings/LegacySnippets.php',
@@ -319,6 +381,7 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Settings\\Schema' => __DIR__ . '/../..' . '/src/Settings/Schema.php',
         'ItalyCookieChoices\\Settings\\SettingsCopy' => __DIR__ . '/../..' . '/src/Settings/SettingsCopy.php',
         'ItalyCookieChoices\\Settings\\SettingsFile' => __DIR__ . '/../..' . '/src/Settings/SettingsFile.php',
+        'ItalyCookieChoices\\Settings\\SettingsUpdate' => __DIR__ . '/../..' . '/src/Settings/SettingsUpdate.php',
         'ItalyCookieChoices\\Settings\\SharedSettings' => __DIR__ . '/../..' . '/src/Settings/SharedSettings.php',
         'ItalyCookieChoices\\Settings\\StringTranslations' => __DIR__ . '/../..' . '/src/Settings/StringTranslations.php',
         'ItalyCookieChoices\\Settings\\TranslatingText' => __DIR__ . '/../..' . '/src/Settings/TranslatingText.php',
@@ -339,6 +402,7 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Settings\\UI\\SettingsPage' => __DIR__ . '/../..' . '/src/Settings/UI/SettingsPage.php',
         'ItalyCookieChoices\\Settings\\UI\\SettingsTab' => __DIR__ . '/../..' . '/src/Settings/UI/SettingsTab.php',
         'ItalyCookieChoices\\Settings\\UI\\StringRegistration' => __DIR__ . '/../..' . '/src/Settings/UI/StringRegistration.php',
+        'ItalyCookieChoices\\Vendor\\Auryn\\Arguments' => __DIR__ . '/..' . '/overclokk/auryn/lib/Arguments.php',
         'ItalyCookieChoices\\Vendor\\Auryn\\CachingReflector' => __DIR__ . '/..' . '/overclokk/auryn/lib/CachingReflector.php',
         'ItalyCookieChoices\\Vendor\\Auryn\\ConfigException' => __DIR__ . '/..' . '/overclokk/auryn/lib/ConfigException.php',
         'ItalyCookieChoices\\Vendor\\Auryn\\Executable' => __DIR__ . '/..' . '/overclokk/auryn/lib/Executable.php',
@@ -350,6 +414,15 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Vendor\\Auryn\\ReflectionCacheArray' => __DIR__ . '/..' . '/overclokk/auryn/lib/ReflectionCacheArray.php',
         'ItalyCookieChoices\\Vendor\\Auryn\\Reflector' => __DIR__ . '/..' . '/overclokk/auryn/lib/Reflector.php',
         'ItalyCookieChoices\\Vendor\\Auryn\\StandardReflector' => __DIR__ . '/..' . '/overclokk/auryn/lib/StandardReflector.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\BasicCacheItemAccessorsTrait' => __DIR__ . '/..' . '/fig/cache-util/src/BasicCacheItemAccessorsTrait.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\BasicCacheItemTrait' => __DIR__ . '/..' . '/fig/cache-util/src/BasicCacheItemTrait.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\BasicPoolTrait' => __DIR__ . '/..' . '/fig/cache-util/src/BasicPoolTrait.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\CacheException' => __DIR__ . '/..' . '/fig/cache-util/src/CacheException.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\CachePoolDeferTrait' => __DIR__ . '/..' . '/fig/cache-util/src/CachePoolDeferTrait.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\InvalidArgumentException' => __DIR__ . '/..' . '/fig/cache-util/src/InvalidArgumentException.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\KeyValidatorTrait' => __DIR__ . '/..' . '/fig/cache-util/src/KeyValidatorTrait.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\Memory\\MemoryCacheItem' => __DIR__ . '/..' . '/fig/cache-util/src/Memory/MemoryCacheItem.php',
+        'ItalyCookieChoices\\Vendor\\Fig\\Cache\\Memory\\MemoryPool' => __DIR__ . '/..' . '/fig/cache-util/src/Memory/MemoryPool.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\Always' => __DIR__ . '/..' . '/italystrap/asset/src/Always.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\AssetLoader' => __DIR__ . '/..' . '/italystrap/asset/src/AssetLoader.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\AssetStatus' => __DIR__ . '/..' . '/italystrap/asset/src/AssetStatus.php',
@@ -388,6 +461,15 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\Translations' => __DIR__ . '/..' . '/italystrap/asset/src/Translations.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\Version' => __DIR__ . '/..' . '/italystrap/asset/src/Version.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\When' => __DIR__ . '/..' . '/italystrap/asset/src/When.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\Exceptions\\SimpleCacheInvalidArgumentException' => __DIR__ . '/..' . '/italystrap/cache/src/Exceptions/SimpleCacheInvalidArgumentException.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\Expiration' => __DIR__ . '/..' . '/italystrap/cache/src/Expiration.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\ExpirationInterface' => __DIR__ . '/..' . '/italystrap/cache/src/ExpirationInterface.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\Factory' => __DIR__ . '/..' . '/italystrap/cache/src/Factory.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\Item' => __DIR__ . '/..' . '/italystrap/cache/src/Item.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\KeyValidatorTrait' => __DIR__ . '/..' . '/italystrap/cache/src/KeyValidatorTrait.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\Pool' => __DIR__ . '/..' . '/italystrap/cache/src/Pool.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\SimpleCache' => __DIR__ . '/..' . '/italystrap/cache/src/SimpleCache.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\SimpleCacheBridge' => __DIR__ . '/..' . '/italystrap/cache/src/SimpleCacheBridge.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\AccessValueInArrayWithNotationTrait' => __DIR__ . '/..' . '/italystrap/config/src/AccessValueInArrayWithNotationTrait.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\ArrayObjectTrait' => __DIR__ . '/..' . '/italystrap/config/src/ArrayObjectTrait.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\Config' => __DIR__ . '/..' . '/italystrap/config/src/Config.php',
@@ -399,17 +481,27 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\DeprecatedTrait' => __DIR__ . '/..' . '/italystrap/config/legacy/DeprecatedTrait.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\NodeManipulationInterface' => __DIR__ . '/..' . '/italystrap/config/src/NodeManipulationInterface.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\SignalCode' => __DIR__ . '/..' . '/italystrap/config/src/SignalCode.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\GlobalRecurrences' => __DIR__ . '/..' . '/italystrap/cron/src/GlobalRecurrences.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\GlobalScheduler' => __DIR__ . '/..' . '/italystrap/cron/src/GlobalScheduler.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\InMemoryScheduler' => __DIR__ . '/..' . '/italystrap/cron/src/InMemoryScheduler.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\Recurrence' => __DIR__ . '/..' . '/italystrap/cron/src/Recurrence.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\RecurringEvent' => __DIR__ . '/..' . '/italystrap/cron/src/RecurringEvent.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\ScheduledEvents' => __DIR__ . '/..' . '/italystrap/cron/src/ScheduledEvents.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\SchedulerInterface' => __DIR__ . '/..' . '/italystrap/cron/src/SchedulerInterface.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\SingleEvent' => __DIR__ . '/..' . '/italystrap/cron/src/SingleEvent.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\SystemClock' => __DIR__ . '/..' . '/italystrap/cron/src/SystemClock.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\AurynConfig' => __DIR__ . '/..' . '/italystrap/empress/src/AurynConfig.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\AurynConfigInterface' => __DIR__ . '/..' . '/italystrap/empress/src/AurynConfigInterface.php',
-        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ConfigReplacementTrait' => __DIR__ . '/..' . '/italystrap/empress/src/ConfigReplacementTrait.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\Container' => __DIR__ . '/..' . '/italystrap/empress/src/Container.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ContainerBuilder' => __DIR__ . '/..' . '/italystrap/empress/src/ContainerBuilder.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ContainerException' => __DIR__ . '/..' . '/italystrap/empress/src/ContainerException.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\Extension' => __DIR__ . '/..' . '/italystrap/empress/src/Extension.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ModuleInterface' => __DIR__ . '/..' . '/italystrap/empress/src/ModuleInterface.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\NativeProxyFactory' => __DIR__ . '/..' . '/italystrap/empress/src/NativeProxyFactory.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\NotFoundException' => __DIR__ . '/..' . '/italystrap/empress/src/NotFoundException.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\NullProvidersCache' => __DIR__ . '/..' . '/italystrap/empress/src/NullProvidersCache.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\PhpFileProvider' => __DIR__ . '/..' . '/italystrap/empress/src/PhpFileProvider.php',
-        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ProvidersCache' => __DIR__ . '/..' . '/italystrap/empress/src/ProvidersCache.php',
+        'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ProviderException' => __DIR__ . '/..' . '/italystrap/empress/src/ProviderException.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ProvidersCacheInterface' => __DIR__ . '/..' . '/italystrap/empress/src/ProvidersCacheInterface.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ProvidersCollection' => __DIR__ . '/..' . '/italystrap/empress/src/ProvidersCollection.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\ProxyFactory' => __DIR__ . '/..' . '/italystrap/empress/src/ProxyFactory.php',
@@ -463,6 +555,11 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\Storage\\ValidateKeyLength' => __DIR__ . '/..' . '/italystrap/storage/src/ValidateKeyLength.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\View\\View' => __DIR__ . '/..' . '/italystrap/view/src/View.php',
         'ItalyCookieChoices\\Vendor\\ItalyStrap\\View\\ViewInterface' => __DIR__ . '/..' . '/italystrap/view/src/ViewInterface.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\Cache\\CacheException' => __DIR__ . '/..' . '/psr/cache/src/CacheException.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\Cache\\CacheItemInterface' => __DIR__ . '/..' . '/psr/cache/src/CacheItemInterface.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\Cache\\CacheItemPoolInterface' => __DIR__ . '/..' . '/psr/cache/src/CacheItemPoolInterface.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\Cache\\InvalidArgumentException' => __DIR__ . '/..' . '/psr/cache/src/InvalidArgumentException.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\Clock\\ClockInterface' => __DIR__ . '/..' . '/psr/clock/src/ClockInterface.php',
         'ItalyCookieChoices\\Vendor\\Psr\\Container\\ContainerExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerExceptionInterface.php',
         'ItalyCookieChoices\\Vendor\\Psr\\Container\\ContainerInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerInterface.php',
         'ItalyCookieChoices\\Vendor\\Psr\\Container\\NotFoundExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/NotFoundExceptionInterface.php',
@@ -480,20 +577,19 @@ class ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54
         'ItalyCookieChoices\\Vendor\\Psr\\Log\\Test\\DummyTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/DummyTest.php',
         'ItalyCookieChoices\\Vendor\\Psr\\Log\\Test\\LoggerInterfaceTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
         'ItalyCookieChoices\\Vendor\\Psr\\Log\\Test\\TestLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/TestLogger.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\Exception\\ChmodException' => __DIR__ . '/..' . '/webimpress/safe-writer/src/Exception/ChmodException.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\Exception\\ExceptionInterface' => __DIR__ . '/..' . '/webimpress/safe-writer/src/Exception/ExceptionInterface.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\Exception\\RenameException' => __DIR__ . '/..' . '/webimpress/safe-writer/src/Exception/RenameException.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\Exception\\RuntimeException' => __DIR__ . '/..' . '/webimpress/safe-writer/src/Exception/RuntimeException.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\Exception\\WriteContentException' => __DIR__ . '/..' . '/webimpress/safe-writer/src/Exception/WriteContentException.php',
-        'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\FileWriter' => __DIR__ . '/..' . '/webimpress/safe-writer/src/FileWriter.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\CacheException' => __DIR__ . '/..' . '/psr/simple-cache/src/CacheException.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\CacheInterface' => __DIR__ . '/..' . '/psr/simple-cache/src/CacheInterface.php',
+        'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\InvalidArgumentException' => __DIR__ . '/..' . '/psr/simple-cache/src/InvalidArgumentException.php',
+        'ItalyCookieChoices\\WordPress\\Capability' => __DIR__ . '/../..' . '/src/WordPress/Capability.php',
+        'ItalyCookieChoices\\WordPress\\Hook' => __DIR__ . '/../..' . '/src/WordPress/Hook.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit269c0cd4010f502b2f7eac302fa22a54::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita7f7610fd52ab39e59a9ac59efe46e73::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita7f7610fd52ab39e59a9ac59efe46e73::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita7f7610fd52ab39e59a9ac59efe46e73::$classMap;
 
         }, null, ClassLoader::class);
     }

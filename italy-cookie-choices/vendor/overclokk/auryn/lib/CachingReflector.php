@@ -16,7 +16,7 @@ class CachingReflector implements Reflector
         $this->reflector = $reflector ?: new StandardReflector();
         $this->cache = $cache ?: new ReflectionCacheArray();
     }
-    public function getClass($class)
+    public function getClass(string $class): \ReflectionClass
     {
         $cacheKey = self::CACHE_KEY_CLASSES . strtolower($class);
         if (($reflectionClass = $this->cache->fetch($cacheKey)) === \false) {
@@ -24,7 +24,7 @@ class CachingReflector implements Reflector
         }
         return $reflectionClass;
     }
-    public function getCtor($class)
+    public function getCtor(string $class): ?\ReflectionMethod
     {
         $cacheKey = self::CACHE_KEY_CTORS . strtolower($class);
         if (($reflectedCtor = $this->cache->fetch($cacheKey)) === \false) {
@@ -32,7 +32,7 @@ class CachingReflector implements Reflector
         }
         return $reflectedCtor;
     }
-    public function getCtorParams($class)
+    public function getCtorParams(string $class): ?array
     {
         $cacheKey = self::CACHE_KEY_CTOR_PARAMS . strtolower($class);
         if (($reflectedCtorParams = $this->cache->fetch($cacheKey)) === \false) {
@@ -40,7 +40,7 @@ class CachingReflector implements Reflector
         }
         return $reflectedCtorParams;
     }
-    public function getParamTypeHint(\ReflectionFunctionAbstract $function, \ReflectionParameter $param)
+    public function getParamTypeHint(\ReflectionFunctionAbstract $function, \ReflectionParameter $param): ?string
     {
         $lowParam = strtolower($param->name);
         if ($function instanceof \ReflectionMethod) {
@@ -49,7 +49,7 @@ class CachingReflector implements Reflector
             $paramCacheKey = self::CACHE_KEY_CLASSES . "{$lowClass}.{$lowMethod}.param-{$lowParam}";
         } else {
             $lowFunc = strtolower($function->name);
-            $paramCacheKey = strpos($lowFunc, '{closure}') === \false ? self::CACHE_KEY_FUNCS . ".{$lowFunc}.param-{$lowParam}" : null;
+            $paramCacheKey = !str_contains($lowFunc, '{closure}') ? self::CACHE_KEY_FUNCS . ".{$lowFunc}.param-{$lowParam}" : null;
         }
         $typeHint = $paramCacheKey === null ? \false : $this->cache->fetch($paramCacheKey);
         if (\false === $typeHint) {
@@ -60,7 +60,7 @@ class CachingReflector implements Reflector
         }
         return $typeHint;
     }
-    public function getFunction($functionName)
+    public function getFunction(string|\Closure $functionName): \ReflectionFunction
     {
         $lowFunc = strtolower($functionName);
         $cacheKey = self::CACHE_KEY_FUNCS . $lowFunc;
@@ -69,9 +69,9 @@ class CachingReflector implements Reflector
         }
         return $reflectedFunc;
     }
-    public function getMethod($classNameOrInstance, $methodName)
+    public function getMethod(string|object $classNameOrInstance, string $methodName): \ReflectionMethod
     {
-        $className = is_string($classNameOrInstance) ? $classNameOrInstance : get_class($classNameOrInstance);
+        $className = is_string($classNameOrInstance) ? $classNameOrInstance : $classNameOrInstance::class;
         $cacheKey = self::CACHE_KEY_METHODS . strtolower($className) . '.' . strtolower($methodName);
         if (($reflectedMethod = $this->cache->fetch($cacheKey)) === \false) {
             $this->cache->store($cacheKey, $reflectedMethod = $this->reflector->getMethod($classNameOrInstance, $methodName));

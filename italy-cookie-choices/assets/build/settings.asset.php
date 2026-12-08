@@ -6,5 +6,5 @@
 		'wp-i18n',
 		'wp-media-utils'
 	),
-	'version' => 'ea5bd736be8323f55b23'
+	'version' => '3e18a9da37a2e9fa08a8'
 );

@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace ItalyCookieChoices\Consent\UI;
 
-use ItalyCookieChoices\RestApi;
 use ItalyCookieChoices\Blocking\Application\VendorChoices;
 use ItalyCookieChoices\Consent\Application\ConsentCookieDomain;
 use ItalyCookieChoices\Consent\Application\ConsentPolicyFactory;
 use ItalyCookieChoices\Consent\Domain\Category;
 use ItalyCookieChoices\Consent\Infrastructure\CookieConsentRepository;
+use ItalyCookieChoices\RestApi;
+use ItalyCookieChoices\Scan\UI\ScanRequest;
 use ItalyCookieChoices\Settings\Options;
+use ItalyCookieChoices\WordPress\Hook;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\AssetLoader;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\BuildMetadata;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\BuildMetadataFile;
@@ -44,6 +46,7 @@ final readonly class ConsentScript implements SubscriberInterface
         private Options $options,
         private ConsentCookieDomain $cookieDomain,
         private VendorChoices $vendors,
+        private ScanRequest $scan,
         private AssetLoader $assets,
         private ScriptLoader $scripts,
         private string $buildPath,
@@ -55,7 +58,7 @@ final readonly class ConsentScript implements SubscriberInterface
     {
         yield EventName::FRONT_END => 'enqueue';
         // At the end of the head, so the listeners of its events are already there.
-        yield 'wp_head' => [
+        yield Hook::HEAD => [
             self::CALLBACK => 'print',
             self::PRIORITY => 100000,
         ];
@@ -100,7 +103,8 @@ final readonly class ConsentScript implements SubscriberInterface
      *     renewalUrl: string,
      *     cookieDomain: string,
      *     vendorConsent: bool,
-     *     vendors: list<array{id: string, category: string}>
+     *     vendors: list<array{id: string, category: string}>,
+     *     scan?: true
      * }
      */
     public function config(): array
@@ -126,6 +130,8 @@ final readonly class ConsentScript implements SubscriberInterface
                 static fn(array $vendor): array => ['id' => $vendor['id'], 'category' => $vendor['category']],
                 $this->vendors->all()
             ),
+            // Every category accepted in memory, for the scan of the cookies in the browser.
+            ...($this->scan->isScan() ? ['scan' => true] : []),
         ];
     }
 

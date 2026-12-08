@@ -4,17 +4,13 @@ declare (strict_types=1);
 namespace ItalyCookieChoices\Vendor\ItalyStrap\Empress;
 
 use ItalyCookieChoices\Vendor\ItalyStrap\Finder\FinderInterface;
-final class PhpFileProvider
+final readonly class PhpFileProvider
 {
-    private string $pattern;
-    private FinderInterface $finder;
     /**
      * @param string $pattern A glob pattern by which to look up config files.
      */
-    public function __construct(string $pattern, FinderInterface $finder)
+    public function __construct(private string $pattern, private FinderInterface $finder)
     {
-        $this->pattern = $pattern;
-        $this->finder = $finder;
     }
     public function __invoke(): \Generator
     {

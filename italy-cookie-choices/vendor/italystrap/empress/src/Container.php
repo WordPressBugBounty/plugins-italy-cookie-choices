@@ -5,12 +5,10 @@ namespace ItalyCookieChoices\Vendor\ItalyStrap\Empress;
 
 use ItalyCookieChoices\Vendor\Auryn\Injector;
 use ItalyCookieChoices\Vendor\Psr\Container\ContainerInterface;
-final class Container implements ContainerInterface
+final readonly class Container implements ContainerInterface
 {
-    private Injector $injector;
-    public function __construct(Injector $injector)
+    public function __construct(private Injector $injector)
     {
-        $this->injector = $injector;
     }
     public function get(string $id)
     {
@@ -32,7 +30,7 @@ final class Container implements ContainerInterface
     }
     private function injectorHas(string $id): bool
     {
-        $details = $this->injector->inspect($id, 31);
+        $details = $this->injector->inspect($id, Injector::I_ALL);
         return (bool) \array_filter($details);
     }
 }

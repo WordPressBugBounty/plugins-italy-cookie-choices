@@ -343,6 +343,25 @@
             "The forms that use it wait for the consent too, turn it on only when they can.": [
                 "Anche i moduli che lo usano aspettano il consenso, attivalo solo quando possono aspettare."
             ],
+            "Session": [
+                "Sessione"
+            ],
+            "%d minute": [
+                "%d minuto",
+                "%d minuti"
+            ],
+            "%d day": [
+                "%d giorno",
+                "%d giorni"
+            ],
+            "%d month": [
+                "%d mese",
+                "%d mesi"
+            ],
+            "%d year": [
+                "%d anno",
+                "%d anni"
+            ],
             "Purpose": [
                 "Scopo"
             ],
@@ -545,9 +564,6 @@
             "Scan the site": [
                 "Scansiona il sito"
             ],
-            "Reads the chosen pages from the server and finds the vendors of their scripts, frames and tracking pixels. It does not see the cookies set by JavaScript, they come from the vendors.": [
-                "Legge le pagine scelte dal server e trova i fornitori dei loro script, frame e pixel di tracciamento. Non vede i cookie impostati da JavaScript, arrivano dai fornitori."
-            ],
             "Posts and pages": [
                 "Articoli e pagine"
             ],
@@ -736,6 +752,85 @@
             ],
             "Imported:": [
                 "Importato:"
+            ],
+            "%d hour": [
+                "%d ora",
+                "%d ore"
+            ],
+            "The scan of the page failed.": [
+                "La scansione della pagina non \u00e8 riuscita."
+            ],
+            "The page refused to open in a frame, a security plugin or the server may send X-Frame-Options.": [
+                "La pagina ha rifiutato di aprirsi in un frame, un plugin di sicurezza o il server potrebbero inviare X-Frame-Options."
+            ],
+            "The page did not open in scan mode, a cache may serve it: exclude the addresses with icc_scan from the cache.": [
+                "La pagina non si \u00e8 aperta in modalit\u00e0 scansione, potrebbe servirla una cache: escludi dalla cache gli indirizzi con icc_scan."
+            ],
+            "The page did not load in time.": [
+                "La pagina non si \u00e8 caricata in tempo."
+            ],
+            "Cookies in the browser": [
+                "Cookie nel browser"
+            ],
+            "Loads the chosen pages in a hidden frame with every category accepted, and lists the cookies they set while they load, with their duration. No consent is saved. The cookies set by the frames of other sites come from the vendors.": [
+                "Carica le pagine scelte in un frame nascosto con tutte le categorie accettate, ed elenca i cookie che impostano mentre si caricano, con la loro durata. Nessun consenso viene salvato. I cookie impostati dai frame di altri siti arrivano dai fornitori."
+            ],
+            "This browser loads the pages as the logged-in administrator, and some plugins do not track the administrators. Use Chrome or Edge to scan as an anonymous visitor.": [
+                "Questo browser carica le pagine come l'amministratore connesso, e alcuni plugin non tracciano gli amministratori. Usa Chrome o Edge per scansionare come un visitatore anonimo."
+            ],
+            "Scan the cookies in the browser": [
+                "Scansiona i cookie nel browser"
+            ],
+            "A cookie of %s": [
+                "Un cookie di %s"
+            ],
+            "A site cookie": [
+                "Un cookie del sito"
+            ],
+            "Unknown": [
+                "Sconosciuto"
+            ],
+            "Add %s as a site cookie": [
+                "Aggiungi %s come cookie del sito"
+            ],
+            "Add as a site cookie": [
+                "Aggiungi come cookie del sito"
+            ],
+            "The pages set no cookie.": [
+                "Le pagine non impostano cookie."
+            ],
+            "Reads the chosen pages from the server and finds the vendors of their scripts, frames and tracking pixels. The scan of the cookies below finds the cookies the pages set in the browser.": [
+                "Legge le pagine scelte dal server e trova i fornitori dei loro script, frame e pixel di tracciamento. La scansione dei cookie qui sotto trova i cookie che le pagine impostano nel browser."
+            ],
+            "The AI provider did not answer.": [
+                "Il fornitore di IA non ha risposto."
+            ],
+            "Suggest with AI": [
+                "Suggerisci con l'IA"
+            ],
+            "Sends only these names to the AI provider of the site, no data of the visitors. Check each suggestion before you add it.": [
+                "Invia solo questi nomi al fornitore di IA del sito, nessun dato dei visitatori. Controlla ogni suggerimento prima di aggiungerlo."
+            ],
+            "Suggested: %1$s, %2$s. %3$s": [
+                "Suggerito: %1$s, %2$s. %3$s"
+            ],
+            "Discard the suggestion": [
+                "Scarta il suggerimento"
+            ],
+            "Send the consent to Amazon Ads": [
+                "Invia il consenso ad Amazon Ads"
+            ],
+            "The Amazon Ad Tag gets the Amazon Consent Signal after the marketing consent, before the tag loads. Turn it on only when the site uses the Amazon Ad Tag: the signal loads a script of Amazon.": [
+                "L'Amazon Ad Tag riceve l'Amazon Consent Signal dopo il consenso al marketing, prima che il tag si carichi. Attivalo solo quando il sito usa l'Amazon Ad Tag: il segnale carica uno script di Amazon."
+            ],
+            "Country of the visitors, for Amazon": [
+                "Paese dei visitatori, per Amazon"
+            ],
+            "The two letters of the country, like IT. Empty: the country of the language of the site. The plugin does not locate the visitors.": [
+                "Le due lettere del paese, come IT. Vuoto: il paese della lingua del sito. Il plugin non localizza i visitatori."
+            ],
+            "Google Fonts loaded from Google: %s. Google gets the IP address of the visitors before the consent. Serve the fonts from the site: with a block theme, install them in the Font Library of the Site Editor; otherwise use the local fonts option of the theme or of the page builder, or a plugin that hosts the fonts locally.": [
+                "Google Fonts caricati da Google: %s. Google riceve l'indirizzo IP dei visitatori prima del consenso. Servi i font dal sito: con un tema a blocchi, installali nella Libreria dei font dell'Editor del sito; altrimenti usa l'opzione dei font locali del tema o del page builder, oppure un plugin che ospita i font in locale."
             ]
         }
     }

@@ -7,7 +7,7 @@ class Executable
     private $callableReflection;
     private $invocationObject;
     private $isInstanceMethod;
-    public function __construct(\ReflectionFunctionAbstract $reflFunc, $invocationObject = null)
+    public function __construct(\ReflectionFunctionAbstract $reflFunc, ?object $invocationObject = null)
     {
         if ($reflFunc instanceof \ReflectionMethod) {
             $this->isInstanceMethod = \true;
@@ -17,7 +17,7 @@ class Executable
             $this->callableReflection = $reflFunc;
         }
     }
-    private function setMethodCallable(\ReflectionMethod $reflection, $invocationObject)
+    private function setMethodCallable(\ReflectionMethod $reflection, ?object $invocationObject): void
     {
         if (is_object($invocationObject)) {
             $this->callableReflection = $reflection;
@@ -28,37 +28,32 @@ class Executable
             throw new \InvalidArgumentException('ReflectionMethod callables must specify an invocation object');
         }
     }
-    public function __invoke()
+    public function __invoke(mixed ...$args): mixed
     {
-        $args = func_get_args();
         $reflection = $this->callableReflection;
         if ($this->isInstanceMethod) {
             return $reflection->invokeArgs($this->invocationObject, $args);
         }
-        return $this->callableReflection->isClosure() ? $this->invokeClosureCompat($reflection, $args) : $reflection->invokeArgs($args);
+        return $this->callableReflection->isClosure() ? $this->invokeClosure($reflection, $args) : $reflection->invokeArgs($args);
     }
     /**
-     * @TODO Remove this extra indirection when 5.3 support is dropped
+     * Rebind the closure, ReflectionFunction::invokeArgs() loses $this on old PHP versions.
      */
-    private function invokeClosureCompat($reflection, $args)
+    private function invokeClosure(\ReflectionFunction $reflection, array $args): mixed
     {
-        if (version_compare(\PHP_VERSION, '5.4.0') >= 0) {
-            $scope = $reflection->getClosureScopeClass();
-            $closure = \Closure::bind($reflection->getClosure(), $reflection->getClosureThis(), $scope ? $scope->name : null);
-            return call_user_func_array($closure, $args);
-        } else {
-            return $reflection->invokeArgs($args);
-        }
+        $scope = $reflection->getClosureScopeClass();
+        $closure = \Closure::bind($reflection->getClosure(), $reflection->getClosureThis(), $scope ? $scope->name : null);
+        return call_user_func_array($closure, $args);
     }
-    public function getCallableReflection()
+    public function getCallableReflection(): \ReflectionFunctionAbstract
     {
         return $this->callableReflection;
     }
-    public function getInvocationObject()
+    public function getInvocationObject(): ?object
     {
         return $this->invocationObject;
     }
-    public function isInstanceMethod()
+    public function isInstanceMethod(): bool
     {
         return $this->isInstanceMethod;
     }

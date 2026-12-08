@@ -5,15 +5,19 @@ declare(strict_types=1);
 namespace ItalyCookieChoices\Settings\UI;
 
 use ItalyCookieChoices\Blocking\Application\VendorPresets;
+use ItalyCookieChoices\Consent\Domain\BannerLink;
 use ItalyCookieChoices\Consent\UI\ConsentTexts;
 use ItalyCookieChoices\ConsentLog\UI\ConsentLogExport;
-use ItalyCookieChoices\Consent\Domain\BannerLink;
+use ItalyCookieChoices\Cookies\Application\PresetCookies;
 use ItalyCookieChoices\Migration\Application\MigrationSources;
 use ItalyCookieChoices\Migration\Domain\MigrationSource;
 use ItalyCookieChoices\Multilingual\Application\LinkTranslations;
 use ItalyCookieChoices\Multilingual\UI\LanguagesData;
+use ItalyCookieChoices\Scan\Application\ScanAssistant;
 use ItalyCookieChoices\Scan\UI\ScheduleData;
 use ItalyCookieChoices\Settings\NetworkSettings;
+use ItalyCookieChoices\WordPress\Capability;
+use ItalyCookieChoices\WordPress\Hook;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\AssetLoader;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\BuildMetadata;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\BuildMetadataFile;
@@ -40,7 +44,7 @@ final readonly class SettingsPage implements SubscriberInterface
 {
     public const SLUG = 'italy-cookie-choices';
     public const HANDLE = 'italy-cookie-choices-admin';
-    public const CAPABILITY = 'manage_options';
+    public const CAPABILITY = Capability::MANAGE_OPTIONS;
     public const DOCUMENTATION = 'https://github.com/ItalyCookieChoices/italy-cookie-choices/wiki';
 
     private const EVENT_NAME_SUFFIX = 'toplevel_page_' . self::SLUG;
@@ -65,10 +69,12 @@ final readonly class SettingsPage implements SubscriberInterface
     public function __construct(
         private ConsentTexts $texts,
         private VendorPresets $presets,
+        private PresetCookies $presetCookies,
         private ConsentLogExport $logExport,
         private NetworkSettings $network,
         private LanguagesData $languages,
         private ScheduleData $scanSchedule,
+        private ScanAssistant $scanAssistant,
         private LinkTranslations $linkTranslations,
         private MigrationSources $migrationSources,
         private ViewInterface $view,
@@ -83,7 +89,7 @@ final readonly class SettingsPage implements SubscriberInterface
     public function getSubscribedEvents(): iterable
     {
         yield 'admin_menu' => 'addPage';
-        yield 'admin_init' => 'redirectTheOldUrl';
+        yield Hook::ADMIN_INIT => 'redirectTheOldUrl';
         yield EventName::ADMIN => 'enqueue';
     }
 
@@ -196,12 +202,13 @@ final readonly class SettingsPage implements SubscriberInterface
      *
      * @return array{
      *     categories: list<array{id: string, required: bool, label: string, description: string}>,
-     *     vendors: list<array{id: string, name: string, category: string}>,
+     *     vendors: list<array{id: string, name: string, category: string, cookies: list<string>}>,
      *     consentLogExportUrl: string,
      *     documentationUrl: string,
      *     textsOnly: bool,
      *     postTypes: list<array{slug: string, name: string}>,
      *     scanSchedule: array<string, mixed>,
+     *     scanAssistant: bool,
      *     linkTranslations: array<
      *         string,
      *         list<array{language: string, name: string, current: string, proposal: string}>
@@ -223,6 +230,8 @@ final readonly class SettingsPage implements SubscriberInterface
                 'id' => $vendor->id(),
                 'name' => $this->presets->name($vendor->id()),
                 'category' => $vendor->category(),
+                // The names of its cookies, for the scan of the cookies in the browser.
+                'cookies' => \array_column($this->presetCookies->of($vendor->id()), 'name'),
             ];
         }
 
@@ -237,6 +246,8 @@ final readonly class SettingsPage implements SubscriberInterface
             'postTypes' => $this->postTypes(),
             // The schedule of the scan and its last report.
             'scanSchedule' => $this->scanSchedule->data(),
+            // The suggestions of the AI provider of the site, only with the AI Client of WordPress 7.0.
+            'scanAssistant' => $this->scanAssistant->isAvailable(),
             // The policy and legal notice links in each language of WPML or Polylang.
             'linkTranslations' => $this->linkTranslations(),
             // The sites connected as translations, by MultilingualPress.

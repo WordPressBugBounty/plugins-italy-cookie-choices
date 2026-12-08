@@ -6,19 +6,24 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'ItalyCookieChoices\\Vendor\\Webimpress\\SafeWriter\\' => array($vendorDir . '/webimpress/safe-writer/src'),
+    'ItalyCookieChoices\\Vendor\\Psr\\SimpleCache\\' => array($vendorDir . '/psr/simple-cache/src'),
     'ItalyCookieChoices\\Vendor\\Psr\\Log\\' => array($vendorDir . '/psr/log/Psr/Log'),
     'ItalyCookieChoices\\Vendor\\Psr\\EventDispatcher\\' => array($vendorDir . '/psr/event-dispatcher/src'),
     'ItalyCookieChoices\\Vendor\\Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
+    'ItalyCookieChoices\\Vendor\\Psr\\Clock\\' => array($vendorDir . '/psr/clock/src'),
+    'ItalyCookieChoices\\Vendor\\Psr\\Cache\\' => array($vendorDir . '/psr/cache/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\View\\' => array($vendorDir . '/italystrap/view/src'),
-    'ItalyCookieChoices\\Vendor\\ItalyStrap\\Storage\\' => array($vendorDir . '/italystrap/storage/src', $vendorDir . '/italystrap/common/storage'),
+    'ItalyCookieChoices\\Vendor\\ItalyStrap\\Storage\\' => array($vendorDir . '/italystrap/cache/storage', $vendorDir . '/italystrap/storage/src', $vendorDir . '/italystrap/common/storage'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\PsrDispatcher\\' => array($vendorDir . '/italystrap/event/tests/_data/experiment/PsrDispatcher'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Pipeline\\' => array($vendorDir . '/italystrap/pipeline/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Finder\\' => array($vendorDir . '/italystrap/finder/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Event\\' => array($vendorDir . '/italystrap/event/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\' => array($vendorDir . '/italystrap/empress/src'),
+    'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cron\\' => array($vendorDir . '/italystrap/cron/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Config\\' => array($vendorDir . '/italystrap/config/src'),
+    'ItalyCookieChoices\\Vendor\\ItalyStrap\\Cache\\' => array($vendorDir . '/italystrap/cache/src'),
     'ItalyCookieChoices\\Vendor\\ItalyStrap\\Asset\\' => array($vendorDir . '/italystrap/asset/src'),
+    'ItalyCookieChoices\\Vendor\\Fig\\Cache\\' => array($vendorDir . '/fig/cache-util/src'),
     'ItalyCookieChoices\\Vendor\\Auryn\\' => array($vendorDir . '/overclokk/auryn/lib'),
     'ItalyCookieChoices\\' => array($baseDir . '/src'),
 );

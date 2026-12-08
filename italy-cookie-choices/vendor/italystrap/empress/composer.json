@@ -14,44 +14,33 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": ">=7.4",
-        "italystrap\/config": "^2.11",
-        "overclokk\/auryn": "dev-master",
-        "webimpress\/safe-writer": "^2.2",
+        "php": ">=8.2",
+        "italystrap\/config": "^2.12",
+        "overclokk\/auryn": "^2.1",
         "psr\/container": "^1.1 || ^2.0"
     },
     "require-dev": {
-        "lucatume\/wp-browser": ">=3.2.3 <3.5",
-        "lucatume\/function-mocker-le": "^1.0.1",
-        "behat\/gherkin": ">=4.4 <4.11",
-        "codeception\/module-asserts": "^1.0",
-        "phpspec\/prophecy-phpunit": "^2.0",
+        "phpunit\/phpunit": "^11.5",
+        "phpspec\/prophecy-phpunit": "^2.3",
         "squizlabs\/php_codesniffer": "^3.7",
         "phpcompatibility\/php-compatibility": "^9.3",
         "dealerdirect\/phpcodesniffer-composer-installer": "^1.0",
-        "phpstan\/phpstan": "^1.12",
+        "phpstan\/phpstan": "^2.1",
         "phpbench\/phpbench": "^1.2",
         "phpmetrics\/phpmetrics": "^2.8",
-        "infection\/infection": "^0.26.6",
-        "infection\/codeception-adapter": "^0.4.1",
-        "rector\/rector": "^1.2",
+        "infection\/infection": "^0.29 || ^0.35",
+        "rector\/rector": "^2.0",
         "italystrap\/debug": "dev-master",
         "italystrap\/finder": "dev-master",
-        "laminas\/laminas-config-aggregator": "^1.9",
-        "crellbar\/prophecy-extensions": "^1.1",
         "rector\/swiss-knife": "^2.3",
-        "friendsofphp\/proxy-manager-lts": "^1.0",
-        "brick\/varexporter": "^0.3.8 || ^0.5"
+        "friendsofphp\/proxy-manager-lts": "^1.0"
     },
     "autoload": {
         "psr-4": {
             "ItalyCookieChoices\\Vendor\\ItalyStrap\\Empress\\": [
                 "src\/"
             ]
-        },
-        "files": [
-            "namespace-bc-aliases.php"
-        ]
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -64,10 +53,8 @@
         }
     },
     "suggest": {
-        "elazar\/auryn-container-interop": "Only if you want to add a psr\/container adapter, not required for this package",
-        "northwoods\/container": "Only if you want to add a psr\/container adapter, not required for this package",
         "friendsofphp\/proxy-manager-lts": "Only if you want to add support for lazy loading classes",
-        "brick\/varexporter": "Only if you want to write the providers cache with ProvidersCache (^0.3.8 || ^0.5)"
+        "italystrap\/empress-cache": "Only if you want to cache the aggregated providers configuration in a PHP file"
     },
     "scripts": {
         "cs": [
@@ -83,10 +70,10 @@
             "@php .\/vendor\/bin\/phpstan analyse --no-progress"
         ],
         "unit": [
-            "@php vendor\/bin\/codecept run unit"
+            "@php vendor\/bin\/phpunit"
         ],
         "unit:debug": [
-            "@php vendor\/bin\/codecept run unit --debug"
+            "@php vendor\/bin\/phpunit --debug"
         ],
         "infection": [
             "@php vendor\/bin\/infection --threads=4"
@@ -99,12 +86,6 @@
         ],
         "insights": [
             "@php vendor\/bin\/phpinsights"
-        ],
-        "build": [
-            "@php vendor\/bin\/codecept build"
-        ],
-        "clean": [
-            "@php vendor\/bin\/codecept clean"
         ],
         "qa": [
             "@cs",

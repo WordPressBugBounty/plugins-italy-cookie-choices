@@ -5,7 +5,7 @@ Tags: cookie, gdpr, cookie consent, cookie banner, consent mode
 Requires at least: 6.5
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,10 +24,10 @@ The banner asks the consent by category, with three buttons of the same importan
 * Share the consent with the subdomains of the site, with the cookie domain
 * Choose after how many months the banner asks the consent again, 6 by default
 * Respect the Global Privacy Control of the browser: accept all leaves out the marketing cookies
-* Block Google Analytics, Google Tag Manager, Google Ads, AdSense, Microsoft Clarity and Advertising, YouTube, Vimeo, Google Maps, Facebook, Instagram, X, LinkedIn, TikTok, Pinterest, Snapchat, Reddit, HubSpot, Spotify, SoundCloud, Hotjar and Matomo Cloud until the consent, and add your own vendors
+* Block Google Analytics, Google Tag Manager, Google Ads, AdSense, Microsoft Clarity and Advertising, YouTube, Vimeo, Google Maps, Facebook, Instagram, X, LinkedIn, TikTok, Pinterest, Snapchat, Reddit, HubSpot, Spotify, SoundCloud, Calendly, Mailchimp, Disqus, Dailymotion, Twitch, Amazon Ads, Hotjar and Matomo Cloud until the consent, and add your own vendors
 * Scan the pages of the site to find the vendors to block and the unknown third parties
 * Add your own scripts, like a chat or a tracking snippet, that run after the consent to their category
-* Import the settings of Complianz, CookieYes, Cookie Notice, GDPR Cookie Compliance and Borlabs Cookie, from the settings page or WP-CLI
+* Import the settings of Complianz, CookieYes, Cookie Notice, GDPR Cookie Compliance, Borlabs Cookie, Real Cookie Banner, CookieAdmin, WPConsent, My Agile Privacy, SureCookie and Beautiful Cookie Consent, from the settings page or WP-CLI
 * Show a placeholder with a button to accept the category of the blocked videos and maps
 * Let the visitors choose the single vendors inside each category, as the Italian guidelines ask
 * Let the visitors change or withdraw the consent with a block, a shortcode, a link or a floating button
@@ -36,7 +36,7 @@ The banner asks the consent by category, with three buttons of the same importan
 * Log the consents to demonstrate them, without IP addresses, and export the log as CSV
 * See how the visitors answer the banner, month by month, from the consent log
 * Send the Google Consent Mode v2 signals, in the basic or advanced mode
-* Send the consent to Microsoft Advertising (UET) and Microsoft Clarity
+* Send the consent to Microsoft Advertising (UET), Microsoft Clarity and Amazon Ads
 * Write the consent to the WP Consent API, for WooCommerce, Site Kit and the other plugins that read it
 * Let the AI tools read the settings and turn the vendors on or off, with the Abilities API of WordPress 6.9
 * Print Google Analytics, Google Tag Manager and the Facebook pixel from their ids
@@ -121,6 +121,17 @@ In JavaScript use `window.italyCookieChoices.hasConsent( 'statistics' )`, in PHP
 7. The placeholder of a blocked video
 
 == Changelog ==
+
+= 3.4.0 =
+
+* Import the settings of Real Cookie Banner, CookieAdmin, WPConsent, My Agile Privacy, SureCookie and Beautiful Cookie Consent
+* Scan the cookies in the browser: each page loads in a hidden frame and the unknown cookies become site cookies with their duration
+* A scan assistant suggests the name, the category and the purpose of the unknown third parties and cookies, with the AI provider of WordPress 7.0
+* Abilities to read the status, scan the site and change the settings and the vendors from an AI agent, with the Abilities API of WordPress
+* The scan reports the Google Fonts loaded from the servers of Google
+* Send the consent to Amazon Ads, off by default
+* More vendors to block: Calendly, Mailchimp, Disqus, Dailymotion, Twitch and Amazon Ads
+* The deactivation stops the scheduled scan
 
 = 3.3.0 =
 
@@ -457,6 +468,9 @@ Dev time: 50h
 * First release.
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+Imports the settings of six more consent plugins, scans the cookies in the browser, adds an AI scan assistant and the abilities for the AI agents, and sends the consent to Amazon Ads.
 
 = 3.3.0 =
 Imports the settings of five other consent plugins, scans the site for the vendors, asks the consent per vendor and adds a dashboard widget with the status of the settings.

@@ -6,6 +6,7 @@ namespace ItalyCookieChoices\Blocking\UI;
 
 use ItalyCookieChoices\Blocking\Application\VendorSettings;
 use ItalyCookieChoices\Settings\UI\Abilities;
+use ItalyCookieChoices\WordPress\Hook;
 use ItalyCookieChoices\Vendor\ItalyStrap\Event\SubscriberInterface;
 
 /**
@@ -25,7 +26,7 @@ final readonly class VendorAbilities implements SubscriberInterface
 
     public function getSubscribedEvents(): iterable
     {
-        yield 'wp_abilities_api_init' => 'register';
+        yield Hook::ABILITIES_API_INIT => 'register';
     }
 
     public function register(): void
@@ -137,6 +138,6 @@ final readonly class VendorAbilities implements SubscriberInterface
 
     private function error(\InvalidArgumentException $exception): \WP_Error
     {
-        return new \WP_Error(self::ERROR, $exception->getMessage(), ['status' => 400]);
+        return $this->abilities->invalidInput(self::ERROR, $exception);
     }
 }

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace ItalyCookieChoices\Migration\UI;
 
 use ItalyCookieChoices\Migration\Application\Migrate;
-use ItalyCookieChoices\Migration\Domain\ImportedSettings;
-use ItalyCookieChoices\RestApi;
+use ItalyCookieChoices\RestHandler;
+use ItalyCookieChoices\RestRoutes;
 use ItalyCookieChoices\Settings\Schema;
-use ItalyCookieChoices\Settings\UI\SettingsPage;
+use ItalyCookieChoices\WordPress\Hook;
 use ItalyCookieChoices\Vendor\ItalyStrap\Event\SubscriberInterface;
 
 /**
@@ -18,34 +18,29 @@ use ItalyCookieChoices\Vendor\ItalyStrap\Event\SubscriberInterface;
 final readonly class MigrationEndpoint implements SubscriberInterface
 {
     public const ROUTE = '/migration/(?P<source>[a-z0-9_-]+)';
+    /** The error of a plugin without settings to import. */
+    public const NOT_FOUND = 'italy_cookie_choices_unknown_migration';
 
     public function __construct(
         private Migrate $migrate,
         private ImportSummary $summary,
         private DismissedSources $dismissed,
+        private RestRoutes $routes,
     ) {
     }
 
     public function getSubscribedEvents(): iterable
     {
-        yield 'rest_api_init' => 'register';
+        yield Hook::REST_API_INIT => 'register';
     }
 
     public function register(): void
     {
-        $canManage = static fn(): bool => \current_user_can(SettingsPage::CAPABILITY);
-        \register_rest_route(RestApi::NAMESPACE, self::ROUTE, [
-            [
-                'methods' => \WP_REST_Server::READABLE,
-                'callback' => $this->preview(...),
-                'permission_callback' => $canManage,
-            ],
-            [
-                'methods' => \WP_REST_Server::CREATABLE,
-                'callback' => $this->import(...),
-                'permission_callback' => $canManage,
-            ],
-        ]);
+        $this->routes->forAdministrators(
+            self::ROUTE,
+            new RestHandler(\WP_REST_Server::READABLE, $this->preview(...)),
+            new RestHandler(\WP_REST_Server::CREATABLE, $this->import(...))
+        );
     }
 
     public function preview(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
@@ -56,7 +51,7 @@ final readonly class MigrationEndpoint implements SubscriberInterface
             return $this->notFound($exception);
         }
 
-        return new \WP_REST_Response($this->data($imported));
+        return new \WP_REST_Response($this->summary->toArray($imported));
     }
 
     public function import(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
@@ -70,15 +65,10 @@ final readonly class MigrationEndpoint implements SubscriberInterface
 
         $this->dismissed->add($source);
 
-        return new \WP_REST_Response([...$this->data($imported), 'settings' => \get_option(Schema::OPTION)]);
-    }
-
-    /**
-     * @return array{summary: list<string>, notes: list<string>}
-     */
-    private function data(ImportedSettings $imported): array
-    {
-        return ['summary' => $this->summary->lines($imported), 'notes' => $imported->notes()];
+        return new \WP_REST_Response([
+            ...$this->summary->toArray($imported),
+            'settings' => \get_option(Schema::OPTION),
+        ]);
     }
 
     private function source(\WP_REST_Request $request): string
@@ -90,6 +80,6 @@ final readonly class MigrationEndpoint implements SubscriberInterface
 
     private function notFound(\InvalidArgumentException $exception): \WP_Error
     {
-        return new \WP_Error('italy_cookie_choices_unknown_migration', $exception->getMessage(), ['status' => 404]);
+        return new \WP_Error(self::NOT_FOUND, $exception->getMessage(), ['status' => 404]);
     }
 }

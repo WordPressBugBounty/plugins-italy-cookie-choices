@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cookie Choices (for EU Cookie Law & GDPR) 3.3.0\n"
+"Project-Id-Version: Cookie Choices (for EU Cookie Law & GDPR) 3.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ItalyCookieChoices/italy-cookie-choices/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T09:00:58+00:00\n"
+"POT-Creation-Date: 2026-12-08T21:21:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: italy-cookie-choices\n"
@@ -66,53 +66,53 @@ msgid "The category \"%1$s\" is not one the visitors can refuse: %2$s."
 msgstr ""
 
 #. translators: %s: the category label, like Marketing.
-#: src/Blocking/UI/Placeholders.php:120
+#: src/Blocking/UI/Placeholders.php:121
 #, php-format
 msgid "This content is blocked until you accept the %s cookies."
 msgstr ""
 
 #. translators: %s: the category label, like Marketing.
-#: src/Blocking/UI/Placeholders.php:125
+#: src/Blocking/UI/Placeholders.php:126
 #, php-format
 msgid "Accept the %s cookies"
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:34
+#: src/Blocking/UI/VendorAbilities.php:35
 msgid "List the vendors"
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:35
+#: src/Blocking/UI/VendorAbilities.php:36
 msgid "Lists the vendors, the consent category they wait for and whether their scripts are blocked."
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:56
+#: src/Blocking/UI/VendorAbilities.php:57
 msgid "Turn a common vendor on or off"
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:57
+#: src/Blocking/UI/VendorAbilities.php:58
 msgid "Turns the blocking of a common vendor on or off, by its id from list-vendors."
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:81
+#: src/Blocking/UI/VendorAbilities.php:82
 msgid "Add a custom vendor"
 msgstr ""
 
-#: src/Blocking/UI/VendorAbilities.php:82
+#: src/Blocking/UI/VendorAbilities.php:83
 msgid "Adds a vendor blocked until the consent to its category, by texts of its addresses or scripts."
 msgstr ""
 
-#: src/Consent/UI/AcceptButtonShortcode.php:52
+#: src/Consent/UI/AcceptButtonShortcode.php:53
 #: src/Consent/UI/ConsentTexts.php:77
-#: assets/build/settings.js:1
-#: assets/build/settings.js:16
+#: assets/build/settings.js:2
+#: assets/build/settings.js:26
 msgid "Accept all"
 msgstr ""
 
-#: src/Consent/UI/Banner.php:221
+#: src/Consent/UI/Banner.php:222
 #: src/Consent/UI/ConsentTexts.php:88
 #: src/Consent/UI/PreferencesButton.php:23
 #: assets/build/preferences-button/index.js:1
-#: assets/build/settings.js:1
+#: assets/build/settings.js:2
 msgid "Cookie preferences"
 msgstr ""
 
@@ -121,14 +121,14 @@ msgid "Cookie consent"
 msgstr ""
 
 #: src/Consent/UI/ConsentTexts.php:81
-#: assets/build/settings.js:1
-#: assets/build/settings.js:16
+#: assets/build/settings.js:2
+#: assets/build/settings.js:26
 msgid "Reject all"
 msgstr ""
 
 #: src/Consent/UI/ConsentTexts.php:85
 #: src/Consent/UI/ConsentTexts.php:135
-#: assets/build/settings.js:1
+#: assets/build/settings.js:2
 msgid "Preferences"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgid "Close and keep only the necessary cookies"
 msgstr ""
 
 #: src/Consent/UI/ConsentTexts.php:91
-#: assets/build/settings.js:1
+#: assets/build/settings.js:2
 msgid "Save preferences"
 msgstr ""
 
@@ -166,7 +166,7 @@ msgid "Remember your choices, like the language or the region."
 msgstr ""
 
 #: src/Consent/UI/ConsentTexts.php:139
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "Statistics"
 msgstr ""
 
@@ -206,30 +206,34 @@ msgstr ""
 msgid "The date is not valid, use the format YYYY-MM-DD."
 msgstr ""
 
-#: src/ConsentLog/UI/ConsentLogExport.php:54
+#: src/ConsentLog/UI/ConsentLogExport.php:55
 msgid "You cannot export the consent log."
 msgstr ""
 
-#: src/ConsentLog/UI/ConsentStatisticsAbility.php:31
+#: src/ConsentLog/UI/ConsentStatisticsAbility.php:32
 msgid "Get the consent statistics"
 msgstr ""
 
-#: src/ConsentLog/UI/ConsentStatisticsAbility.php:32
+#: src/ConsentLog/UI/ConsentStatisticsAbility.php:33
 msgid "Counts the answers to the cookie banner by month, from the consent log, the newest month first."
 msgstr ""
 
-#: src/ConsentLog/UI/PrivacyPolicyText.php:33
+#: src/ConsentLog/UI/PrivacyPolicyText.php:36
 msgid "This site asks your consent before it uses cookies that are not necessary. The cookies are grouped in categories: necessary, preferences, statistics and marketing. The content of third parties, like videos and maps, is loaded only after you accept its category."
 msgstr ""
 
-#: src/ConsentLog/UI/PrivacyPolicyText.php:39
+#: src/ConsentLog/UI/PrivacyPolicyText.php:42
 msgid "Your choice is stored for six months in a cookie named icc_consent, with the accepted categories, the version of the cookie policy and the date. You can change or withdraw your consent at any time from the cookie preferences."
 msgstr ""
 
 #. translators: %d: how many months the consent log keeps a record.
-#: src/ConsentLog/UI/PrivacyPolicyText.php:50
+#: src/ConsentLog/UI/PrivacyPolicyText.php:53
 #, php-format
 msgid "To demonstrate your consent, the site keeps a log of your choices for %d months: a random id created by your browser, the accepted categories, the version of the cookie policy and the date. The log does not contain your IP address or any other data that identifies you."
+msgstr ""
+
+#: src/ConsentLog/UI/PrivacyPolicyText.php:64
+msgid "To describe its cookies and third parties, the site owner used an AI service with the AI Client of WordPress. Only the names of the cookies and of the third-party sites were sent to it, never the data of the visitors or of their consents."
 msgstr ""
 
 #: src/Console/Pipeline/StatusCode.php:27
@@ -253,12 +257,14 @@ msgid "The file cannot be read."
 msgstr ""
 
 #: src/Cookies/Application/CookieDurations.php:14
+#: assets/build/settings.js:6
 msgid "Session"
 msgstr ""
 
 #. translators: %d: the number of minutes.
 #: src/Cookies/Application/CookieDurations.php:20
-#, php-format
+#: assets/build/settings.js:7
+#, php-format,js-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] ""
@@ -266,7 +272,8 @@ msgstr[1] ""
 
 #. translators: %d: the number of days.
 #: src/Cookies/Application/CookieDurations.php:26
-#, php-format
+#: assets/build/settings.js:9
+#, php-format,js-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
@@ -274,7 +281,8 @@ msgstr[1] ""
 
 #. translators: %d: the number of months.
 #: src/Cookies/Application/CookieDurations.php:32
-#, php-format
+#: assets/build/settings.js:11
+#, php-format,js-format
 msgid "%d month"
 msgid_plural "%d months"
 msgstr[0] ""
@@ -282,7 +290,8 @@ msgstr[1] ""
 
 #. translators: %d: the number of years.
 #: src/Cookies/Application/CookieDurations.php:38
-#, php-format
+#: assets/build/settings.js:10
+#, php-format,js-format
 msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] ""
@@ -478,6 +487,50 @@ msgstr ""
 msgid "Analyzes the risk, to protect the forms from spam and bots."
 msgstr ""
 
+#: src/Cookies/Application/PresetCookies.php:336
+msgid "Keeps the choices of the visitor while booking."
+msgstr ""
+
+#: src/Cookies/Application/PresetCookies.php:343
+msgid "Remembers that the visitor closed the sign-up form."
+msgstr ""
+
+#: src/Cookies/Application/PresetCookies.php:350
+msgid "Counts the visitors of the comments who are not logged in."
+msgstr ""
+
+#: src/Cookies/Application/PresetCookies.php:357
+msgid "Tells the visitors apart, for the statistics and the ads of the videos."
+msgstr ""
+
+#: src/Cookies/Application/PresetCookies.php:365
+msgid "Keeps the video playing without breaks."
+msgstr ""
+
+#: src/Cookies/Application/PresetCookies.php:372
+msgid "Protects the session of the video player."
+msgstr ""
+
+#: src/Cookies/Application/SiteCookies.php:32
+msgid "The cookie needs a name."
+msgstr ""
+
+#: src/Cookies/Application/SiteCookies.php:52
+msgid "The cookies of this site come from the main site of the network."
+msgstr ""
+
+#. translators: %s: the name of the cookie.
+#: src/Cookies/Application/SiteCookies.php:65
+#, php-format
+msgid "The site cookie \"%s\" already exists."
+msgstr ""
+
+#. translators: 1: the id of the category, 2: the ids of the categories, separated by commas.
+#: src/Cookies/Application/SiteCookies.php:79
+#, php-format
+msgid "There is no category \"%1$s\": %2$s."
+msgstr ""
+
 #: src/Cookies/UI/CookieTableRenderer.php:62
 msgid "Cookie"
 msgstr ""
@@ -487,35 +540,48 @@ msgid "Provider"
 msgstr ""
 
 #: src/Cookies/UI/CookieTableRenderer.php:64
-#: assets/build/settings.js:4
+#: assets/build/settings.js:5
 msgid "Purpose"
 msgstr ""
 
 #: src/Cookies/UI/CookieTableRenderer.php:65
-#: assets/build/settings.js:4
+#: assets/build/settings.js:5
 msgid "Duration"
 msgstr ""
 
-#: src/Dashboard/UI/DashboardWidget.php:64
+#: src/Cookies/UI/SiteCookieAbility.php:40
+#: assets/build/settings.js:25
+msgid "Add a site cookie"
+msgstr ""
+
+#: src/Cookies/UI/SiteCookieAbility.php:42
+msgid "Adds a cookie of the site itself to the cookie table, like the login of WordPress or the cart."
+msgstr ""
+
+#: src/Cookies/UI/SiteCookieAbility.php:46
+msgid "Its category is necessary, preferences, statistics or marketing."
+msgstr ""
+
+#: src/Dashboard/UI/DashboardWidget.php:65
 #: src/Settings/UI/Abilities.php:29
 #: src/Settings/UI/NetworkSettingsPage.php:67
 #: src/Settings/UI/NetworkSettingsPage.php:68
 #: src/Settings/UI/NetworkSettingsPage.php:79
-#: src/Settings/UI/SettingsPage.php:93
-#: src/Settings/UI/SettingsPage.php:94
+#: src/Settings/UI/SettingsPage.php:99
+#: src/Settings/UI/SettingsPage.php:100
 msgid "Cookie Choices"
 msgstr ""
 
 #: src/Dashboard/UI/SiteStatus.php:62
-#: assets/build/settings.js:1
-#: assets/build/settings.js:20
-#: assets/build/settings.js:22
+#: assets/build/settings.js:2
+#: assets/build/settings.js:30
+#: assets/build/settings.js:32
 msgid "Banner"
 msgstr ""
 
 #: src/Dashboard/UI/SiteStatus.php:78
-#: assets/build/settings.js:1
-#: assets/build/settings.js:20
+#: assets/build/settings.js:2
+#: assets/build/settings.js:30
 msgid "Policy link"
 msgstr ""
 
@@ -544,12 +610,12 @@ msgid "Global Privacy Control"
 msgstr ""
 
 #: src/Dashboard/UI/SiteStatus.php:155
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Consent log"
 msgstr ""
 
 #: src/Dashboard/UI/SiteStatus.php:172
-#: assets/build/settings.js:5
+#: assets/build/settings.js:15
 msgid "Never"
 msgstr ""
 
@@ -581,7 +647,19 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: src/Legacy/DeprecatedEventNames.php:27
+#: src/Dashboard/UI/StatusAbility.php:33
+msgid "Get the status of the cookie consent"
+msgstr ""
+
+#: src/Dashboard/UI/StatusAbility.php:35
+msgid "Returns what makes the consent valid, like the banner, the policy link and the vendors."
+msgstr ""
+
+#: src/Dashboard/UI/StatusAbility.php:39
+msgid "The state warning is what is missing, info is a suggestion."
+msgstr ""
+
+#: src/Legacy/DeprecatedEventNames.php:28
 msgid "The bots are no longer detected, they do not run the consent scripts."
 msgstr ""
 
@@ -598,6 +676,14 @@ msgstr ""
 #: src/Migration/Application/MigrationSources.php:45
 #: src/Migration/UI/Cli/MigrationExitCode.php:23
 msgid "There are no settings of this plugin to import."
+msgstr ""
+
+#: src/Migration/Infrastructure/BeautifulCookieConsent/BeautifulCookieConsentSource.php:135
+msgid "The theme, the descriptions of the cookie types, the statistics and the service blocking of the premium add-on are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/BeautifulCookieConsent/BeautifulCookieConsentSource.php:140
+msgid "Deactivate Beautiful Cookie Consent after the import, or the site shows two banners. Its settings stay."
 msgstr ""
 
 #. translators: %s: the names of the services, separated by commas.
@@ -647,6 +733,20 @@ msgstr ""
 
 #: src/Migration/Infrastructure/Complianz/ComplianzSource.php:53
 msgid "Deactivate Complianz after the import, or the site shows two banners. Its settings stay."
+msgstr ""
+
+#. translators: %s: the names of the cookies, separated by commas.
+#: src/Migration/Infrastructure/CookieAdmin/CookieAdminSource.php:121
+#, php-format
+msgid "These cookies have no category in CookieAdmin and are not imported: %s."
+msgstr ""
+
+#: src/Migration/Infrastructure/CookieAdmin/CookieAdminSource.php:127
+msgid "The titles, the texts of the preferences, the US laws and the custom icon are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/CookieAdmin/CookieAdminSource.php:131
+msgid "Deactivate CookieAdmin after the import, or the site shows two banners. Its settings stay."
 msgstr ""
 
 #. translators: %s: the name of the other plugin.
@@ -719,6 +819,68 @@ msgstr ""
 msgid "Deactivate GDPR Cookie Compliance after the import, or the site shows two banners. Its settings stay."
 msgstr ""
 
+#. translators: %s: the names of the services, separated by commas.
+#: src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacySource.php:135
+#, php-format
+msgid "These services are not common vendors: add the addresses of their scripts as custom vendors, their code runs after the consent to marketing: %s."
+msgstr ""
+
+#. translators: %s: the names of the services, separated by commas.
+#: src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacySource.php:144
+#, php-format
+msgid "These necessary services are not imported, add their cookies to the cookie table: %s."
+msgstr ""
+
+#: src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacySource.php:151
+msgid "The title, the texts of the preferences, the policies, the geolocation and the IAB TCF are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/MyAgilePrivacy/MyAgilePrivacySource.php:156
+msgid "Deactivate My Agile Privacy after the import, or the site shows two banners. Its settings stay."
+msgstr ""
+
+#. translators: %s: the names of the services, separated by commas.
+#: src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerSource.php:85
+#, php-format
+msgid "These services are not imported, they have no blocker rules or their code needs Real Cookie Banner: %s."
+msgstr ""
+
+#: src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerSource.php:93
+msgid "The headline, the texts of the content blockers, the IAB TCF, the consent forwarding and the country bypass are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/RealCookieBanner/RealCookieBannerSource.php:98
+msgid "Deactivate Real Cookie Banner after the import, or the site shows two banners. Its settings stay."
+msgstr ""
+
+#. translators: %s: the names of the services, separated by commas.
+#: src/Migration/Infrastructure/SureCookie/SureCookieSource.php:97
+#, php-format
+msgid "These services are not common vendors: add the addresses of their scripts as custom vendors, their cookies are site cookies: %s."
+msgstr ""
+
+#: src/Migration/Infrastructure/SureCookie/SureCookieSource.php:105
+msgid "The title, the colors, the texts of the preferences, the privacy policy, the geolocation and the defaults of Google Consent Mode are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/SureCookie/SureCookieSource.php:110
+msgid "Deactivate SureCookie after the import, or the site shows two banners. Its settings stay."
+msgstr ""
+
+#. translators: %s: the names of the services, separated by commas.
+#: src/Migration/Infrastructure/WpConsent/WpConsentSource.php:129
+#, php-format
+msgid "WPConsent blocks these services with its own list: their cookies are site cookies now, add the addresses of their scripts as custom vendors: %s."
+msgstr ""
+
+#: src/Migration/Infrastructure/WpConsent/WpConsentSource.php:136
+msgid "The texts of the preferences, the geolocation, the IAB TCF and the legal documents are not imported."
+msgstr ""
+
+#: src/Migration/Infrastructure/WpConsent/WpConsentSource.php:141
+msgid "Deactivate WPConsent after the import, or the site shows two banners. Its settings stay."
+msgstr ""
+
 #: src/Migration/UI/Cli/Handlers/MigrateSettings.php:59
 msgid "Import these settings into Cookie Choices?"
 msgstr ""
@@ -729,86 +891,110 @@ msgid "The settings are imported."
 msgstr ""
 
 #: src/Migration/UI/Cli/Handlers/MigrateSettings.php:84
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "The import changes:"
 msgstr ""
 
 #: src/Migration/UI/Cli/Handlers/MigrateSettings.php:93
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "To check:"
 msgstr ""
 
 #. translators: %d: the number of vendors.
-#: src/Migration/UI/ImportSummary.php:43
+#: src/Migration/UI/ImportSummary.php:53
 #, php-format
 msgid "%d common vendor turned on"
 msgid_plural "%d common vendors turned on"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Migration/UI/ImportSummary.php:57
+#: src/Migration/UI/ImportSummary.php:67
 msgid "The banner turned on"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:58
+#: src/Migration/UI/ImportSummary.php:68
 msgid "The texts of the banner and of the buttons"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:65
+#: src/Migration/UI/ImportSummary.php:75
 msgid "The policy and legal notice links"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:69
+#: src/Migration/UI/ImportSummary.php:79
 msgid "The texts of the categories"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:70
+#: src/Migration/UI/ImportSummary.php:80
 msgid "The position, the logo, the colors and the custom CSS"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:77
+#: src/Migration/UI/ImportSummary.php:87
 msgid "The duration of the consent, the cookie domain and the pages without the banner"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:86
+#: src/Migration/UI/ImportSummary.php:96
 msgid "The button to change the consent"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:87
+#: src/Migration/UI/ImportSummary.php:97
 msgid "The consent per vendor and the placeholder texts"
 msgstr ""
 
-#: src/Migration/UI/ImportSummary.php:92
+#: src/Migration/UI/ImportSummary.php:102
 msgid "Google Consent Mode and the Google tags"
 msgstr ""
 
 #. translators: %d: the number of vendors.
-#: src/Migration/UI/ImportSummary.php:107
+#: src/Migration/UI/ImportSummary.php:117
 #, php-format
 msgid "Custom vendors: %d"
 msgstr ""
 
 #. translators: %d: the number of scripts.
-#: src/Migration/UI/ImportSummary.php:109
+#: src/Migration/UI/ImportSummary.php:119
 #, php-format
 msgid "Scripts after the consent: %d"
 msgstr ""
 
 #. translators: %d: the number of addresses.
-#: src/Migration/UI/ImportSummary.php:111
+#: src/Migration/UI/ImportSummary.php:121
 #, php-format
 msgid "Addresses never blocked: %d"
 msgstr ""
 
 #. translators: %d: the number of cookies.
-#: src/Migration/UI/ImportSummary.php:113
+#: src/Migration/UI/ImportSummary.php:123
 #, php-format
 msgid "Site cookies: %d"
 msgstr ""
 
-#: src/Migration/UI/MigrationNotice.php:69
-#: src/Multilingual/UI/ConnectionNotice.php:103
-#: src/Scan/UI/ScanNotice.php:61
+#: src/Migration/UI/MigrationAbilities.php:51
+msgid "List the consent plugins to import"
+msgstr ""
+
+#: src/Migration/UI/MigrationAbilities.php:53
+msgid "Lists the other consent plugins whose settings are in the database."
+msgstr ""
+
+#: src/Migration/UI/MigrationAbilities.php:54
+msgid "Each one has what its import changes: a preview, nothing is saved."
+msgstr ""
+
+#: src/Migration/UI/MigrationAbilities.php:67
+msgid "Import the settings of a consent plugin"
+msgstr ""
+
+#: src/Migration/UI/MigrationAbilities.php:69
+msgid "Imports the settings of another consent plugin, by its id from list-migration-sources."
+msgstr ""
+
+#: src/Migration/UI/MigrationAbilities.php:73
+msgid "The texts replace the saved ones, the vendors, the cookies and the scripts are added."
+msgstr ""
+
+#: src/Migration/UI/MigrationNotice.php:70
+#: src/Multilingual/UI/ConnectionNotice.php:104
+#: src/Scan/UI/ScanNotice.php:62
 msgid "You cannot change the settings."
 msgstr ""
 
@@ -842,8 +1028,16 @@ msgid "The policy link is not registered in WPML yet, open the dashboard and try
 msgstr ""
 
 #: src/Scan/Application/ScanTargets.php:62
-#: assets/build/settings.js:8
+#: assets/build/settings.js:17
 msgid "Home page"
+msgstr ""
+
+#: src/Scan/Infrastructure/AiClientTextGenerator.php:30
+msgid "No AI provider generates text on this site."
+msgstr ""
+
+#: src/Scan/Infrastructure/AiClientTextGenerator.php:43
+msgid "The AI provider did not return a valid reply."
 msgstr ""
 
 #. translators: %s: the error of the request.
@@ -859,14 +1053,23 @@ msgid "The page answered with the status %d."
 msgstr ""
 
 #. translators: 1: the pages scanned, 2: the pages to scan.
-#: src/Scan/UI/Cli/Handlers/ScanSite.php:50
-#: assets/build/settings.js:9
+#: src/Scan/UI/Cli/Handlers/ScanSite.php:52
+#: assets/build/settings.js:13
+#: assets/build/settings.js:18
 #, php-format,js-format
 msgid "Scanned %1$d of %2$d pages."
 msgstr ""
 
+#. translators: %d: the number of pages.
+#: src/Scan/UI/Cli/Handlers/ScanSite.php:62
+#, php-format
+msgid "%d page loads the Google Fonts from Google: serve them from the site."
+msgid_plural "%d pages load the Google Fonts from Google: serve them from the site."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: the address of the page, 2: the reason.
-#: src/Scan/UI/Cli/Handlers/ScanSite.php:80
+#: src/Scan/UI/Cli/Handlers/ScanSite.php:94
 #, php-format
 msgid "The page %1$s was not scanned: %2$s"
 msgstr ""
@@ -878,11 +1081,50 @@ msgid "The selection has more pages than the limit, the first %d are scanned."
 msgstr ""
 
 #: src/Scan/UI/Cli/ScanExitCode.php:23
-#: assets/build/settings.js:8
+#: assets/build/settings.js:17
 msgid "There are no published pages to scan in the selection."
 msgstr ""
 
-#: src/Scan/UI/ScanCron.php:52
+#: src/Scan/UI/FrameScanEndpoint.php:47
+msgid "Only the pages of this site can be scanned."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:46
+#: assets/build/settings.js:17
+msgid "Scan the site"
+msgstr ""
+
+#. translators: %d: the number of pages of a batch.
+#: src/Scan/UI/ScanAbilities.php:50
+#, php-format
+msgid "Reads the chosen pages from the server, %d at a time."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:53
+msgid "It finds the vendors of their scripts, frames and pixels, and the unknown third parties."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:57
+msgid "Run it again with nextOffset until it is null."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:58
+msgid "It changes nothing: block the vendors with switch-vendor, add the others with add-custom-vendor."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:106
+msgid "Get the report of the last scan"
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:108
+msgid "Returns the last scheduled scan: the vendors not blocked and the unknown third parties."
+msgstr ""
+
+#: src/Scan/UI/ScanAbilities.php:112
+msgid "Null when no scan has run."
+msgstr ""
+
+#: src/Scan/UI/ScanCron.php:67
 msgid "Once a month"
 msgstr ""
 
@@ -912,11 +1154,11 @@ msgstr ""
 msgid "Check them in the Blocking tab: %s"
 msgstr ""
 
-#: src/Settings/Sanitizer.php:175
+#: src/Settings/Sanitizer.php:177
 msgid "Cookie name field it can't be empty. Restored default name."
 msgstr ""
 
-#: src/Settings/Sanitizer.php:176
+#: src/Settings/Sanitizer.php:178
 msgid "Cookie value field it can't be empty. Restored default value."
 msgstr ""
 
@@ -931,6 +1173,12 @@ msgstr ""
 #: src/Settings/SettingsFile.php:51
 #: src/Settings/UI/Cli/SettingsExitCode.php:23
 msgid "The file has no settings of Cookie Choices."
+msgstr ""
+
+#. translators: 1: the names of the settings, 2: the names of the texts of the site, comma separated.
+#: src/Settings/SettingsUpdate.php:54
+#, php-format
+msgid "This site uses the main site settings, only its texts change, not: %1$s. Texts: %2$s."
 msgstr ""
 
 #: src/Settings/UI/Abilities.php:30
@@ -952,16 +1200,32 @@ msgid "Settings"
 msgstr ""
 
 #: src/Settings/UI/PluginActionLinks.php:44
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Documentation"
 msgstr ""
 
-#: src/Settings/UI/SettingsAbility.php:31
+#: src/Settings/UI/SettingsAbility.php:41
 msgid "Get the cookie settings"
 msgstr ""
 
-#: src/Settings/UI/SettingsAbility.php:32
+#: src/Settings/UI/SettingsAbility.php:42
 msgid "Returns the settings of the cookie banner, of the blocking of the vendors and of the consent log."
+msgstr ""
+
+#: src/Settings/UI/SettingsAbility.php:51
+msgid "Update the cookie settings"
+msgstr ""
+
+#: src/Settings/UI/SettingsAbility.php:53
+msgid "Changes only the settings given, with the names of get-settings, and returns the saved settings."
+msgstr ""
+
+#: src/Settings/UI/SettingsAbility.php:57
+msgid "A checkbox is on with 1, null removes a setting, like a checkbox turned off."
+msgstr ""
+
+#: src/Settings/UI/SettingsAbility.php:61
+msgid "A list replaces the saved list, the values not valid are not saved."
 msgstr ""
 
 #: templates/connection-notice.php:18
@@ -982,7 +1246,7 @@ msgid "Consents this month"
 msgstr ""
 
 #: templates/dashboard-widget.php:41
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Choices"
 msgstr ""
 
@@ -995,7 +1259,7 @@ msgid "Refused"
 msgstr ""
 
 #: templates/dashboard-widget.php:53
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Partial"
 msgstr ""
 
@@ -1111,12 +1375,12 @@ msgid "Each site keeps its own texts, for its language, and its own consent log.
 msgstr ""
 
 #: assets/build/network-settings.js:3
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Settings saved."
 msgstr ""
 
 #: assets/build/network-settings.js:3
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "The settings were not saved."
 msgstr ""
 
@@ -1128,936 +1392,1041 @@ msgstr ""
 msgid "Button label"
 msgstr ""
 
-#: assets/build/settings.js:1
-#: assets/build/settings.js:21
-msgid "Preview"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Dialog to preview"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "The preview is not available."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Banner preview"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Legal notice page"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Type to search the page of the legal notice, the banner links to it next to the policy and does not open by itself there."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Policy page"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Type to search the page, the banner links to it and does not open by itself there."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Banner text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Links and simple HTML are allowed."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Legal notice link"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Policy link text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Legal notice link text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "The link shows its address when it is empty."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Accept button text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Reject button text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Preferences button text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Save button text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "The button of the preferences that saves the choice."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Label of the floating button"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Read by the screen readers and shown when the pointer is over the button."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Placeholder text of the blocked content"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Empty for a text with the category name."
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Placeholder button text"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "Legal notice link in each language"
-msgstr ""
-
-#: assets/build/settings.js:1
-msgid "The translation of the legal notice page in each language, from the multilingual plugin."
-msgstr ""
-
-#. translators: %s: the name of the language.
-#: assets/build/settings.js:2
-#, js-format
-msgid "The legal notice link of %s is saved."
-msgstr ""
-
-#: assets/build/settings.js:2
-msgid "The legal notice link was not saved."
-msgstr ""
-
-#: assets/build/settings.js:2
-msgid "Translation of the legal notice page:"
-msgstr ""
-
-#: assets/build/settings.js:2
-msgid "Policy link in each language"
-msgstr ""
-
-#: assets/build/settings.js:2
-msgid "The translation of the policy page in each language, from the multilingual plugin. The policy can change between countries: use a link only when it fits."
-msgstr ""
-
-#. translators: %s: the name of the language.
-#: assets/build/settings.js:3
-#, js-format
-msgid "The policy link of %s is saved."
-msgstr ""
-
-#: assets/build/settings.js:3
-msgid "The policy link was not saved."
-msgstr ""
-
-#: assets/build/settings.js:3
-msgid "Translation of the policy page:"
-msgstr ""
-
-#: assets/build/settings.js:3
-msgid "Not translated: the banner links the page of the main language."
-msgstr ""
-
-#. translators: %s: the name of the language.
-#: assets/build/settings.js:4
-#, js-format
-msgid "Use this link for %s"
-msgstr ""
-
-#: assets/build/settings.js:4
-#: assets/build/settings.js:18
-msgid "Use this link"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Show the banner"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "The banner asks the consent and the third party content waits for it."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Open the links in a new tab"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Add rel=\"nofollow\" to the links"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Pages where the banner does not open by itself"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "IDs or slugs, separated by commas. The visitors can still open the preferences there."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Ask the consent again after"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "The Italian Data Protection Authority recommends 6 months. A new policy version asks again anyway."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "1 month"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "3 months"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "6 months"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "12 months"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Cookie domain"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Empty for the domain of the site only. Write the main domain, like example.com, to share the consent with its subdomains, like www.example.com and shop.example.com. A domain the site is not part of is not saved."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Reload the page after the choice"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Respect the Global Privacy Control of the browser"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "When the browser of the visitor asks not to share the data, accept all leaves out the marketing cookies. The visitor can still choose them in the preferences."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Show a floating button to change the consent"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "After the choice, a small button in a corner of the page opens the preferences, without adding the block or the link to the site."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Position of the floating button"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Bottom left"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Bottom right"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Cookie name"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Add * for a prefix, like _ga_*."
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "Cookie category"
-msgstr ""
-
-#: assets/build/settings.js:4
-msgid "1 year"
-msgstr ""
-
-#. translators: %s: the cookie name.
-#: assets/build/settings.js:5
-#, js-format
-msgid "Remove the cookie %s"
-msgstr ""
-
-#: assets/build/settings.js:5
-msgid "Scheduled scan"
-msgstr ""
-
-#: assets/build/settings.js:5
-msgid "Scan the chosen pages"
-msgstr ""
-
-#: assets/build/settings.js:5
-msgid "Every day"
-msgstr ""
-
-#: assets/build/settings.js:5
-msgid "Every week"
-msgstr ""
-
-#: assets/build/settings.js:5
-msgid "Every month"
-msgstr ""
-
-#. translators: %s: the email address of the admin of the site.
-#: assets/build/settings.js:6
-#, js-format
-msgid "Email the new findings to %s"
-msgstr ""
-
-#: assets/build/settings.js:6
-msgid "The schedule is saved."
-msgstr ""
-
-#: assets/build/settings.js:6
-msgid "The schedule was not saved."
-msgstr ""
-
-#: assets/build/settings.js:6
-msgid "Save the schedule"
-msgstr ""
-
-#. translators: 1: the date, 2: the pages scanned, 3: the vendors not blocked, 4: the unknown third parties.
-#: assets/build/settings.js:7
-#, js-format
-msgid "Last scheduled scan: %1$s, %2$d pages. Vendors not blocked: %3$s. Unknown third parties: %4$s."
-msgstr ""
-
 #. translators: %d: the number of pages.
-#: assets/build/settings.js:8
+#: assets/build/settings.js:2
 #, js-format
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/build/settings.js:8
-msgid "Scan the site"
+#: assets/build/settings.js:2
+#: assets/build/settings.js:31
+msgid "Preview"
 msgstr ""
 
-#: assets/build/settings.js:8
-msgid "Reads the chosen pages from the server and finds the vendors of their scripts, frames and tracking pixels. It does not see the cookies set by JavaScript, they come from the vendors."
+#: assets/build/settings.js:2
+msgid "Dialog to preview"
 msgstr ""
 
-#: assets/build/settings.js:8
-#: assets/build/settings.js:18
-#: assets/build/settings.js:20
-#: assets/build/settings.js:22
-msgid "Categories"
+#: assets/build/settings.js:2
+msgid "The preview is not available."
 msgstr ""
 
-#: assets/build/settings.js:8
-msgid "Posts and pages"
+#: assets/build/settings.js:2
+msgid "Banner preview"
 msgstr ""
 
+#: assets/build/settings.js:2
+msgid "Legal notice page"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Type to search the page of the legal notice, the banner links to it next to the policy and does not open by itself there."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Policy page"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Type to search the page, the banner links to it and does not open by itself there."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Banner text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Links and simple HTML are allowed."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Legal notice link"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Policy link text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Legal notice link text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "The link shows its address when it is empty."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Accept button text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Reject button text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Preferences button text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Save button text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "The button of the preferences that saves the choice."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Label of the floating button"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Read by the screen readers and shown when the pointer is over the button."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Placeholder text of the blocked content"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Empty for a text with the category name."
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Placeholder button text"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "Legal notice link in each language"
+msgstr ""
+
+#: assets/build/settings.js:2
+msgid "The translation of the legal notice page in each language, from the multilingual plugin."
+msgstr ""
+
+#. translators: %s: the name of the language.
+#: assets/build/settings.js:3
+#, js-format
+msgid "The legal notice link of %s is saved."
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "The legal notice link was not saved."
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "Translation of the legal notice page:"
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "Policy link in each language"
+msgstr ""
+
+#: assets/build/settings.js:3
+msgid "The translation of the policy page in each language, from the multilingual plugin. The policy can change between countries: use a link only when it fits."
+msgstr ""
+
+#. translators: %s: the name of the language.
+#: assets/build/settings.js:4
+#, js-format
+msgid "The policy link of %s is saved."
+msgstr ""
+
+#: assets/build/settings.js:4
+msgid "The policy link was not saved."
+msgstr ""
+
+#: assets/build/settings.js:4
+msgid "Translation of the policy page:"
+msgstr ""
+
+#: assets/build/settings.js:4
+msgid "Not translated: the banner links the page of the main language."
+msgstr ""
+
+#. translators: %s: the name of the language.
+#: assets/build/settings.js:5
+#, js-format
+msgid "Use this link for %s"
+msgstr ""
+
+#: assets/build/settings.js:5
+#: assets/build/settings.js:28
+msgid "Use this link"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Show the banner"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "The banner asks the consent and the third party content waits for it."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Open the links in a new tab"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Add rel=\"nofollow\" to the links"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Pages where the banner does not open by itself"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "IDs or slugs, separated by commas. The visitors can still open the preferences there."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Ask the consent again after"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "The Italian Data Protection Authority recommends 6 months. A new policy version asks again anyway."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "1 month"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "3 months"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "6 months"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "12 months"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Cookie domain"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Empty for the domain of the site only. Write the main domain, like example.com, to share the consent with its subdomains, like www.example.com and shop.example.com. A domain the site is not part of is not saved."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Reload the page after the choice"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Respect the Global Privacy Control of the browser"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "When the browser of the visitor asks not to share the data, accept all leaves out the marketing cookies. The visitor can still choose them in the preferences."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Show a floating button to change the consent"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "After the choice, a small button in a corner of the page opens the preferences, without adding the block or the link to the site."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Position of the floating button"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Bottom left"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Bottom right"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Cookie name"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Add * for a prefix, like _ga_*."
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "Cookie category"
+msgstr ""
+
+#: assets/build/settings.js:5
+msgid "1 year"
+msgstr ""
+
+#. translators: %s: the cookie name.
+#: assets/build/settings.js:6
+#, js-format
+msgid "Remove the cookie %s"
+msgstr ""
+
+#. translators: %d: the number of hours.
 #: assets/build/settings.js:8
+#, js-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/build/settings.js:11
+msgid "The AI provider did not answer."
+msgstr ""
+
+#: assets/build/settings.js:11
+msgid "Suggest with AI"
+msgstr ""
+
+#: assets/build/settings.js:11
+msgid "Sends only these names to the AI provider of the site, no data of the visitors. Check each suggestion before you add it."
+msgstr ""
+
+#. translators: 1: who sets it, 2: the consent category, 3: the purpose.
+#: assets/build/settings.js:12
+#, js-format
+msgid "Suggested: %1$s, %2$s. %3$s"
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "Discard the suggestion"
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "The scan of the page failed."
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "The page refused to open in a frame, a security plugin or the server may send X-Frame-Options."
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "The page did not open in scan mode, a cache may serve it: exclude the addresses with icc_scan from the cache."
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "The page did not load in time."
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "Cookies in the browser"
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "Loads the chosen pages in a hidden frame with every category accepted, and lists the cookies they set while they load, with their duration. No consent is saved. The cookies set by the frames of other sites come from the vendors."
+msgstr ""
+
+#: assets/build/settings.js:12
+msgid "This browser loads the pages as the logged-in administrator, and some plugins do not track the administrators. Use Chrome or Edge to scan as an anonymous visitor."
+msgstr ""
+
+#: assets/build/settings.js:12
+#: assets/build/settings.js:17
 msgid "The scan failed."
 msgstr ""
 
-#: assets/build/settings.js:9
+#: assets/build/settings.js:12
+msgid "Scan the cookies in the browser"
+msgstr ""
+
+#. translators: %s: the name of the vendor.
+#: assets/build/settings.js:14
+#, js-format
+msgid "A cookie of %s"
+msgstr ""
+
+#: assets/build/settings.js:14
+msgid "A site cookie"
+msgstr ""
+
+#: assets/build/settings.js:14
+msgid "Unknown"
+msgstr ""
+
+#. translators: %s: the cookie name.
+#: assets/build/settings.js:15
+#, js-format
+msgid "Add %s as a site cookie"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Add as a site cookie"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "The pages set no cookie."
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Scheduled scan"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Scan the chosen pages"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Every day"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Every week"
+msgstr ""
+
+#: assets/build/settings.js:15
+msgid "Every month"
+msgstr ""
+
+#. translators: %s: the email address of the admin of the site.
+#: assets/build/settings.js:16
+#, js-format
+msgid "Email the new findings to %s"
+msgstr ""
+
+#: assets/build/settings.js:16
+msgid "The schedule is saved."
+msgstr ""
+
+#: assets/build/settings.js:16
+msgid "The schedule was not saved."
+msgstr ""
+
+#: assets/build/settings.js:16
+msgid "Save the schedule"
+msgstr ""
+
+#. translators: 1: the date, 2: the pages scanned, 3: the vendors not blocked, 4: the unknown third parties.
+#: assets/build/settings.js:17
+#, js-format
+msgid "Last scheduled scan: %1$s, %2$d pages. Vendors not blocked: %3$s. Unknown third parties: %4$s."
+msgstr ""
+
+#: assets/build/settings.js:17
+msgid "Reads the chosen pages from the server and finds the vendors of their scripts, frames and tracking pixels. The scan of the cookies below finds the cookies the pages set in the browser."
+msgstr ""
+
+#: assets/build/settings.js:17
+#: assets/build/settings.js:28
+#: assets/build/settings.js:30
+#: assets/build/settings.js:32
+msgid "Categories"
+msgstr ""
+
+#: assets/build/settings.js:17
+msgid "Posts and pages"
+msgstr ""
+
+#: assets/build/settings.js:18
 msgid "The selection has more pages than the limit, only the first ones are scanned."
 msgstr ""
 
-#: assets/build/settings.js:9
+#: assets/build/settings.js:18
 msgid "Vendors found"
 msgstr ""
 
 #. translators: %s: the name of the vendor.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:19
 #, js-format
 msgid "Block %s"
 msgstr ""
 
 #. translators: 1: the name of the vendor, 2: the number of pages.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:20
 #, js-format
 msgid "%1$s, a custom vendor, blocked: %2$s"
 msgstr ""
 
-#: assets/build/settings.js:11
+#: assets/build/settings.js:20
 msgid "Unknown third parties"
 msgstr ""
 
-#: assets/build/settings.js:11
+#: assets/build/settings.js:20
 msgid "Their scripts and frames are not blocked. Add them as custom vendors when they set cookies: some, like the libraries served by a CDN, do not."
 msgstr ""
 
 #. translators: %s: the host of the third party.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:21
 #, js-format
 msgid "Add %s as a custom vendor"
 msgstr ""
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:21
 msgid "Add as a custom vendor"
 msgstr ""
 
-#: assets/build/settings.js:12
+#. translators: %s: the number of pages, like "3 pages".
+#: assets/build/settings.js:22
+#, js-format
+msgid "Google Fonts loaded from Google: %s. Google gets the IP address of the visitors before the consent. Serve the fonts from the site: with a block theme, install them in the Font Library of the Site Editor; otherwise use the local fonts option of the theme or of the page builder, or a plugin that hosts the fonts locally."
+msgstr ""
+
+#: assets/build/settings.js:22
 msgid "New vendor"
 msgstr ""
 
-#: assets/build/settings.js:12
-#: assets/build/settings.js:15
 #: assets/build/settings.js:22
+#: assets/build/settings.js:25
+#: assets/build/settings.js:32
 msgid "Name"
 msgstr ""
 
-#: assets/build/settings.js:12
-#: assets/build/settings.js:17
+#: assets/build/settings.js:22
+#: assets/build/settings.js:27
 msgid "Category"
 msgstr ""
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:22
 msgid "Addresses and scripts to block"
 msgstr ""
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:22
 msgid "A part of the address, like tracker.example.com/script.js, or a text of the inline script. Press Enter after each one."
 msgstr ""
 
 #. translators: %s: the vendor name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:23
 #, js-format
 msgid "Add a cookie of %s"
 msgstr ""
 
-#: assets/build/settings.js:13
-#: assets/build/settings.js:14
+#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "the vendor"
 msgstr ""
 
 #. translators: %s: the vendor name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:24
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
 #. translators: %s: the category name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 #, js-format
 msgid "Waits for the %s consent."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "The forms that use it wait for the consent too, turn it on only when they can."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Common vendors"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Let the visitors choose the single vendors"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "The preferences list the vendors of each category: a visitor can accept only some of them. The guidelines of the Italian Data Protection Authority ask to choose the third parties too."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Custom vendors"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Add a vendor"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Site cookies"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "The cookies of the site itself, like the login of WordPress or the cart of the shop, for the cookie table. The table already lists the consent cookie and the cookies of the vendors."
 msgstr ""
 
-#: assets/build/settings.js:15
-msgid "Add a site cookie"
-msgstr ""
-
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Never blocked"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "The addresses and the scripts the site needs, even when a vendor matches them."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Block the vendors in the whole page"
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Also in the theme and in the plugins that do not use the WordPress functions. It buffers the page, turn it on only when needed."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Leave a field empty to use the default text, translated in the language of the site."
 msgstr ""
 
-#: assets/build/settings.js:15
+#: assets/build/settings.js:25
 msgid "Description"
 msgstr ""
 
 #. translators: 1: a number of choices, 2: its percentage of the choices of the month.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 #, js-format
 msgid "%1$d (%2$d%%)"
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "The statistics were not loaded."
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Loading the statistics…"
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "No choice logged yet."
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Month"
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Withdrawals"
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Log the consents"
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Each choice is stored with a random id, the categories, the policy version and the date. No IP address and no personal data."
 msgstr ""
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:26
 msgid "Keep the records for"
 msgstr ""
 
 #. translators: %s: a number of months.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 #, js-format
 msgid "%s months"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "Export the log as CSV"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "The choices of each month, from the records of the log: nothing else is collected. A visitor can choose more than once."
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "Script name"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "The code runs after the consent to this category, the necessary one runs on every page."
 msgstr ""
 
-#: assets/build/settings.js:17
-#: assets/build/settings.js:20
+#: assets/build/settings.js:27
+#: assets/build/settings.js:30
 msgid "Position"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "In the head"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "At the end of the body"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "Code"
 msgstr ""
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:27
 msgid "HTML: the scripts and the elements they need, like the image of a pixel. Nothing of it loads before the consent."
 msgstr ""
 
 #. translators: %s: the script name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 #, js-format
 msgid "Remove the script %s"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Add a script"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Only the administrators who can save unfiltered HTML change the scripts."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Send the Consent Mode signals"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The Google tags get the consent of the visitor: denied until the choice, then granted for the accepted categories."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Load the Google tags before the consent (advanced mode)"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Google Analytics and Google Tag Manager are not blocked, they send cookieless pings until the consent. Check that it is allowed where your visitors are, the Italian Garante requires the consent before any tracking."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Microsoft consent signals"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Send the consent to Microsoft Advertising (UET)"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The UET tag gets the consent of the visitor: the ad storage is denied until the marketing category is accepted."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Send the consent to Microsoft Clarity"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Clarity gets the consent of the visitor with its Consent API v2: the analytics storage follows the statistics category, the ad storage the marketing category. Clarity requires it for the visitors from the EEA, the UK and Switzerland."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
+msgid "Send the consent to Amazon Ads"
+msgstr ""
+
+#: assets/build/settings.js:28
+msgid "The Amazon Ad Tag gets the Amazon Consent Signal after the marketing consent, before the tag loads. Turn it on only when the site uses the Amazon Ad Tag: the signal loads a script of Amazon."
+msgstr ""
+
+#: assets/build/settings.js:28
+msgid "Country of the visitors, for Amazon"
+msgstr ""
+
+#: assets/build/settings.js:28
+msgid "The two letters of the country, like IT. Empty: the country of the language of the site. The plugin does not locate the visitors."
+msgstr ""
+
+#: assets/build/settings.js:28
 msgid "Tags"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The plugin prints the tags with the ids below, blocked until the consent. Leave a field empty when the tag is printed by the theme or by another plugin."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Google Analytics measurement ID"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Google Tag Manager container ID"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Facebook pixel ID"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Google tag gateway path"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "When the Google tags load from a path of your site with the Google tag gateway, write the path: the scripts under it wait for the marketing consent. The tags with their id in the address, like G-XXXXXXXXXX, are blocked anyway."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Scripts after the consent"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Code the plugin adds to the pages after the consent to its category, like a chat or a tracking snippet that no vendor covers."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Use the privacy-enhanced mode of the YouTube embeds"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The videos load from youtube-nocookie.com, they still wait for the marketing consent."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The texts were not filled."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The policy page of a connected site has a translation for this site:"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The empty texts were filled: check them and save the changes."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "The texts of this site"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Fills only the empty texts, the texts already written stay. The policy link is never filled."
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Fill from"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Copy the empty texts"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Translate the empty texts"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Loading the texts…"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Copy the empty texts from this site"
 msgstr ""
 
-#: assets/build/settings.js:18
+#: assets/build/settings.js:28
 msgid "Translate the empty texts from this site"
 msgstr ""
 
 #. translators: %s: the name of the site.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:29
 #, js-format
 msgid "The texts of %s were saved."
 msgstr ""
 
-#: assets/build/settings.js:19
+#: assets/build/settings.js:29
 msgid "The texts were not saved."
 msgstr ""
 
 #. translators: %s: the name of the site.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 #, js-format
 msgid "Save the texts of %s"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Logo"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "An image of the media library above the title of the banner."
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Replace the logo"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Choose a logo"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Remove the logo"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Top bar"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Modal window"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Bottom bar"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Box in the bottom left corner"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Box in the bottom right corner"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Push the page down under the top bar"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Template"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "The custom template has no styles, only the custom CSS."
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Default"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Big buttons"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Small buttons"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Custom"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Background color"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Text color"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Custom CSS"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "CSS classes"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Content"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Text"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Buttons"
 msgstr ""
 
-#: assets/build/settings.js:20
-#: assets/build/settings.js:22
+#: assets/build/settings.js:30
+#: assets/build/settings.js:32
 msgid "The settings were not imported."
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "Import from another plugin"
 msgstr ""
 
-#: assets/build/settings.js:20
+#: assets/build/settings.js:30
 msgid "The settings of these plugins are in the database. The import replaces the settings it brings, the others stay; the visitors are asked for the consent again."
 msgstr ""
 
 #. translators: %s: the name of the plugin.
-#: assets/build/settings.js:21
+#: assets/build/settings.js:31
 #, js-format
 msgid "Preview the import of %s"
 msgstr ""
 
 #. translators: %s: the name of the plugin.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 #, js-format
 msgid "Import the settings of %s"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Import"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Imported:"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Cookie of the 2.x versions"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Written while every category is accepted, for the code that still reads it."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Value"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Export"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Downloads the saved settings as a JSON file."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Export the settings"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Replaces the saved settings with the ones of an exported file, also of the 2.x versions."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Settings file"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "The file is not a valid JSON file."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "The settings were not loaded."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Loading the settings…"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Settings imported."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "This site uses the settings of the main site of the network: here you change only its texts, for its language."
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Texts"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Style"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Blocking"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Integrations"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Languages"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Tools"
 msgstr ""
 
-#: assets/build/settings.js:22
+#: assets/build/settings.js:32
 msgid "Save changes"
 msgstr ""
 

@@ -5,10 +5,9 @@ namespace ItalyCookieChoices\Vendor\ItalyStrap\Empress;
 
 use ItalyCookieChoices\Vendor\Auryn\Injector;
 use ItalyCookieChoices\Vendor\Auryn\ConfigException;
-use ItalyCookieChoices\Vendor\Auryn\InjectionException;
 use ItalyCookieChoices\Vendor\ItalyStrap\Config\ConfigInterface as Config;
 use function array_walk;
-class AurynConfig implements AurynConfigInterface
+final class AurynConfig implements AurynConfigInterface
 {
     public const PROXY = 'proxies';
     public const SHARING = 'sharing';
@@ -18,13 +17,6 @@ class AurynConfig implements AurynConfigInterface
     public const DELEGATIONS = 'delegations';
     public const FACTORIES = 'factories';
     public const PREPARATIONS = 'preparations';
-    private const METHODS = [self::PROXY => 'proxy', self::SHARING => 'share', self::ALIASES => 'alias', self::DEFINITIONS => 'define', self::DEFINE_PARAM => 'defineParam', self::DELEGATIONS => 'delegate', self::FACTORIES => 'delegate', self::PREPARATIONS => 'prepare'];
-    private Injector $injector;
-    /**
-     * @var Config<array-key, mixed>
-     */
-    private Config $dependencies;
-    private ?ProxyFactoryInterface $proxy_factory;
     /**
      * @var array<string, Extension>
      */
@@ -36,22 +28,13 @@ class AurynConfig implements AurynConfigInterface
     /**
      * @param Config<array-key, mixed> $dependencies
      */
-    public function __construct(Injector $injector, Config $dependencies, ?ProxyFactoryInterface $proxyFactory = null)
+    public function __construct(private readonly Injector $injector, private readonly Config $dependencies, private readonly ?ProxyFactoryInterface $proxyFactory = null)
     {
-        $this->injector = $injector;
-        $this->dependencies = $dependencies;
-        $this->proxy_factory = $proxyFactory;
     }
     public function apply(): void
     {
-        /**
-         * @var string $key
-         * @var callable $method
-         */
-        foreach (self::METHODS as $key => $method) {
-            /** @var callable $callback */
-            $callback = [$this, $method];
-            $this->walk($key, $callback);
+        foreach ($this->sectionHandlers() as $key => $handler) {
+            $this->walk($key, $handler);
         }
         foreach ($this->extensionsClasses as $extensionClass) {
             /** @var Extension $extension */
@@ -63,13 +46,20 @@ class AurynConfig implements AurynConfigInterface
         }
     }
     /**
+     * @return array<string, callable>
+     */
+    private function sectionHandlers(): array
+    {
+        return [self::PROXY => $this->proxy(...), self::SHARING => $this->share(...), self::ALIASES => $this->alias(...), self::DEFINITIONS => $this->define(...), self::DEFINE_PARAM => $this->defineParam(...), self::DELEGATIONS => $this->delegate(...), self::FACTORIES => $this->delegate(...), self::PREPARATIONS => $this->prepare(...)];
+    }
+    /**
      * @deprecated Use apply() instead.
      */
     public function resolve(): void
     {
         $this->apply();
     }
-    public function extend(...$extensions): void
+    public function extend(string|Extension ...$extensions): void
     {
         foreach ($extensions as $extension) {
             if (\is_string($extension) && \class_exists($extension) && \is_subclass_of($extension, Extension::class)) {
@@ -80,7 +70,7 @@ class AurynConfig implements AurynConfigInterface
                 $this->extensions[$extension->name()] = $extension;
                 continue;
             }
-            throw new \InvalidArgumentException(\sprintf('Invalid extension type, given: %s', \gettype($extension)));
+            throw new \InvalidArgumentException(\sprintf('Invalid extension "%s", expected an instance or a class-string of %s', $extension, Extension::class));
         }
     }
     public function walk(string $key, callable $callback): void
@@ -92,44 +82,40 @@ class AurynConfig implements AurynConfigInterface
         array_walk($dependencies, $callback, $this->injector);
     }
     /**
-     * @param mixed $nameOrInstance
      * @throws ConfigException
      */
-    protected function share($nameOrInstance, int $index): void
+    private function share(string|object $nameOrInstance, int $index): void
     {
         $this->injector->share($nameOrInstance);
     }
     /**
      * @throws ConfigException
      */
-    protected function proxy(string $name, int $index): void
+    private function proxy(string $name, int $index): void
     {
-        if ($name !== '' && \class_exists($name) && $this->proxy_factory === null) {
+        if ($name !== '' && \class_exists($name) && $this->proxyFactory === null) {
             throw new ConfigException(\sprintf('Proxy factory is required for proxying %s', $name));
         }
-        if ($this->proxy_factory === null) {
+        if ($this->proxyFactory === null) {
             return;
         }
-        $this->injector->proxy($name, $this->proxy_factory);
+        $this->injector->proxy($name, $this->proxyFactory);
     }
     /**
      * @throws ConfigException
      */
-    protected function alias(string $alias, string $typeHint): void
+    private function alias(string $alias, string $typeHint): void
     {
         $this->injector->alias($typeHint, $alias);
     }
     /**
      * @param array<array-key, mixed> $class_args
      */
-    protected function define(array $class_args, string $class_name): void
+    private function define(array $class_args, string $class_name): void
     {
         $this->injector->define($class_name, $class_args);
     }
-    /**
-     * @param mixed $param_args
-     */
-    protected function defineParam($param_args, string $param_name): void
+    private function defineParam(mixed $param_args, string $param_name): void
     {
         $this->injector->defineParam($param_name, $param_args);
     }
@@ -137,15 +123,14 @@ class AurynConfig implements AurynConfigInterface
      * @param string $callableOrMethodStr
      * @throws ConfigException
      */
-    protected function delegate($callableOrMethodStr, string $name): void
+    private function delegate($callableOrMethodStr, string $name): void
     {
         $this->injector->delegate($name, $callableOrMethodStr);
     }
     /**
-     * @param mixed $callableOrMethodStr
-     * @throws InjectionException
+     * @throws ConfigException
      */
-    protected function prepare($callableOrMethodStr, string $name): void
+    private function prepare(mixed $callableOrMethodStr, string $name): void
     {
         $this->injector->prepare($name, $callableOrMethodStr);
     }

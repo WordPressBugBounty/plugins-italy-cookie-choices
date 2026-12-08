@@ -4,44 +4,35 @@ namespace ItalyCookieChoices\Vendor\Auryn;
 
 class StandardReflector implements Reflector
 {
-    public function getClass($class)
+    public function getClass(string $class): \ReflectionClass
     {
         return new \ReflectionClass($class);
     }
-    public function getCtor($class)
+    public function getCtor(string $class): ?\ReflectionMethod
     {
         $reflectionClass = new \ReflectionClass($class);
         return $reflectionClass->getConstructor();
     }
-    public function getCtorParams($class)
+    public function getCtorParams(string $class): ?array
     {
         return ($reflectedCtor = $this->getCtor($class)) ? $reflectedCtor->getParameters() : null;
     }
-    public function getParamTypeHint(\ReflectionFunctionAbstract $function, \ReflectionParameter $param)
+    public function getParamTypeHint(\ReflectionFunctionAbstract $function, \ReflectionParameter $param): ?string
     {
-        // php 8 deprecates getClass method
-        if (\PHP_VERSION_ID >= 80000) {
-            $type = $param->getType();
-            if ($type instanceof \ReflectionNamedType && $type->isBuiltin()) {
-                return null;
-            }
-            return $type ? (string) $type : null;
-        } else {
-            /** @var ?\ReflectionClass $reflectionClass */
-            $reflectionClass = $param->getClass();
-            if ($reflectionClass) {
-                return $reflectionClass->getName();
-            }
-            return null;
+        $type = $param->getType();
+        if ($type instanceof \ReflectionNamedType) {
+            // getName() has no leading "?" for nullable types, unlike the string cast.
+            return $type->isBuiltin() ? null : $type->getName();
         }
+        return $type ? (string) $type : null;
     }
-    public function getFunction($functionName)
+    public function getFunction(string|\Closure $functionName): \ReflectionFunction
     {
         return new \ReflectionFunction($functionName);
     }
-    public function getMethod($classNameOrInstance, $methodName)
+    public function getMethod(string|object $classNameOrInstance, string $methodName): \ReflectionMethod
     {
-        $className = is_string($classNameOrInstance) ? $classNameOrInstance : get_class($classNameOrInstance);
+        $className = is_string($classNameOrInstance) ? $classNameOrInstance : $classNameOrInstance::class;
         return new \ReflectionMethod($className, $methodName);
     }
 }

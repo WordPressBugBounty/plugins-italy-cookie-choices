@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ItalyCookieChoices\Integrations;
 
 use ItalyCookieChoices\Integrations\UI\AdvancedConsentMode;
+use ItalyCookieChoices\Integrations\UI\AmazonConsentScript;
 use ItalyCookieChoices\Integrations\UI\ConsentModeScript;
 use ItalyCookieChoices\Integrations\UI\MicrosoftConsentScript;
 use ItalyCookieChoices\Integrations\UI\TrackingTags;
@@ -12,6 +13,7 @@ use ItalyCookieChoices\Integrations\UI\WpConsentApiCookies;
 use ItalyCookieChoices\Integrations\UI\WpConsentApiFilters;
 use ItalyCookieChoices\Integrations\UI\WpConsentApiScript;
 use ItalyCookieChoices\Integrations\UI\YouTubeNoCookie;
+use ItalyCookieChoices\Module as PluginModule;
 use ItalyCookieChoices\Vendor\ItalyStrap\Empress\AurynConfig;
 use ItalyCookieChoices\Vendor\ItalyStrap\Empress\ModuleInterface;
 use ItalyCookieChoices\Vendor\ItalyStrap\Event\SubscribersConfigExtension;
@@ -22,8 +24,6 @@ use ItalyCookieChoices\Vendor\ItalyStrap\Event\SubscribersConfigExtension;
  */
 final readonly class Module implements ModuleInterface
 {
-    private const BUILD = 'assets/build/';
-
     /**
      * @param string $pluginPath The plugin folder, with the trailing slash.
      * @param string $pluginUrl The plugin URL, with the trailing slash.
@@ -39,16 +39,16 @@ final readonly class Module implements ModuleInterface
         return [
             AurynConfig::DEFINITIONS => [
                 ConsentModeScript::class => [
-                    ':buildPath' => $this->pluginPath . self::BUILD,
-                    ':buildUrl' => $this->pluginUrl . self::BUILD,
+                    ':buildPath' => $this->pluginPath . PluginModule::BUILD,
+                    ':buildUrl' => $this->pluginUrl . PluginModule::BUILD,
                 ],
                 MicrosoftConsentScript::class => [
-                    ':buildPath' => $this->pluginPath . self::BUILD,
-                    ':buildUrl' => $this->pluginUrl . self::BUILD,
+                    ':buildPath' => $this->pluginPath . PluginModule::BUILD,
+                    ':buildUrl' => $this->pluginUrl . PluginModule::BUILD,
                 ],
                 WpConsentApiScript::class => [
-                    ':buildPath' => $this->pluginPath . self::BUILD,
-                    ':buildUrl' => $this->pluginUrl . self::BUILD,
+                    ':buildPath' => $this->pluginPath . PluginModule::BUILD,
+                    ':buildUrl' => $this->pluginUrl . PluginModule::BUILD,
                 ],
             ],
             SubscribersConfigExtension::SUBSCRIBERS => [
@@ -59,6 +59,7 @@ final readonly class Module implements ModuleInterface
                 WpConsentApiFilters::class,
                 WpConsentApiScript::class,
                 MicrosoftConsentScript::class,
+                AmazonConsentScript::class,
                 WpConsentApiCookies::class,
             ],
         ];

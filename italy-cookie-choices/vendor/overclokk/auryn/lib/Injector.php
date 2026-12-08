@@ -38,23 +38,32 @@ class Injector
     public const M_CYCLIC_DEPENDENCY = "Detected a cyclic dependency while provisioning %s";
     public const E_MAKING_FAILED = 12;
     public const M_MAKING_FAILED = "Making %s did not result in an object, instead result is of type '%s'";
-    private $reflector;
-    private $classDefinitions = array();
-    private $paramDefinitions = array();
-    private $aliases = array();
-    private $shares = array();
-    private $prepares = array();
-    private $delegates = array();
-    private $proxies = array();
-    private $preparesProxy = array();
-    private $inProgressMakes = array();
+    public const M_MAKING_FAILED_WRONG_TYPE = "Making %s did not result in an instance of it, instead result is of type '%s'";
+    public const E_DOUBLE_SHARE = 13;
+    public const M_DOUBLE_SHARE = "An instance of type %s has already been shared. Cannot share a second instance of the same type.";
+    public const E_INVALID_DEFINE_ARGUMENT_NOT_ARRAY = 14;
+    public const M_INVALID_DEFINE_ARGUMENT_NOT_ARRAY = "Define parameters needs to be an array with contents of {0:class-string, 1:array of injector params}. Value passed was of type '%s'.";
+    public const E_INVALID_DEFINE_ARGUMENT_BAD_KEYS = 15;
+    public const E_UNKNOWN_DEFINITION_KEY = 16;
+    public const M_UNKNOWN_DEFINITION_KEY = "No parameter of %s() matches the definition key '%s'";
+    public const M_INVALID_DEFINE_ARGUMENT_BAD_KEYS = "Define parameters needs to be an array with contents of {0:class-string, 1:array of injector params}. %s.";
+    private Reflector $reflector;
+    private array $classDefinitions = [];
+    private array $paramDefinitions = [];
+    private array $aliases = [];
+    private array $shares = [];
+    private array $prepares = [];
+    private array $delegates = [];
+    private array $proxies = [];
+    private array $preparesProxy = [];
+    private array $inProgressMakes = [];
     public function __construct(?Reflector $reflector = null)
     {
         $this->reflector = $reflector ?: new CachingReflector();
     }
     public function __clone()
     {
-        $this->inProgressMakes = array();
+        $this->inProgressMakes = [];
     }
     /**
      * Define instantiation directives for the specified class
@@ -62,10 +71,10 @@ class Injector
      * @param string $name The class (or alias) whose constructor arguments we wish to define
      * @param array $args An array mapping parameter names to values/instructions
      *
-     * @return self
      */
-    public function define($name, array $args)
+    public function define(string $name, array|Arguments $args): static
     {
+        $args = $args instanceof Arguments ? $args->toArray() : $args;
         list(, $normalizedName) = $this->resolveAlias($name);
         $this->classDefinitions[$normalizedName] = $args;
         return $this;
@@ -78,9 +87,8 @@ class Injector
      *
      * @param string $paramName The parameter name for which this value applies
      * @param mixed $value The value to inject for this parameter name
-     * @return self
      */
-    public function defineParam($paramName, $value)
+    public function defineParam(string $paramName, mixed $value): static
     {
         $this->paramDefinitions[$paramName] = $value;
         return $this;
@@ -90,22 +98,21 @@ class Injector
      *
      * Use this method to specify implementation classes for interface and abstract class typehints.
      *
-     * @param string $original The typehint to replace
-     * @param string $alias The implementation name
+     * @param string $original The typehint to replace, non-empty
+     * @param string $alias The implementation name, non-empty
      * @throws ConfigException if any argument is empty or not a string
-     * @return self
      */
-    public function alias($original, $alias)
+    public function alias(string $original, string $alias): static
     {
-        if (empty($original) || !is_string($original)) {
+        if ($original === '') {
             throw new ConfigException(self::M_NON_EMPTY_STRING_ALIAS, self::E_NON_EMPTY_STRING_ALIAS);
         }
-        if (empty($alias) || !is_string($alias)) {
+        if ($alias === '') {
             throw new ConfigException(self::M_NON_EMPTY_STRING_ALIAS, self::E_NON_EMPTY_STRING_ALIAS);
         }
         $originalNormalized = $this->normalizeName($original);
         if (isset($this->shares[$originalNormalized])) {
-            throw new ConfigException(sprintf(self::M_SHARED_CANNOT_ALIAS, $this->normalizeName(get_class($this->shares[$originalNormalized])), $alias), self::E_SHARED_CANNOT_ALIAS);
+            throw new ConfigException(sprintf(self::M_SHARED_CANNOT_ALIAS, $this->normalizeName($this->shares[$originalNormalized]::class), $alias), self::E_SHARED_CANNOT_ALIAS);
         }
         if (array_key_exists($originalNormalized, $this->shares)) {
             $aliasNormalized = $this->normalizeName($alias);
@@ -115,48 +122,48 @@ class Injector
         $this->aliases[$originalNormalized] = $alias;
         return $this;
     }
-    private function normalizeName($className)
+    private function normalizeName(string $className): string
     {
         return ltrim(strtolower($className), '\?');
     }
     /**
      * Share the specified class/instance across the Injector context
      *
-     * @param mixed $nameOrInstance The class or object to share
-     * @throws ConfigException if $nameOrInstance is not a string or an object
-     * @return self
+     * @param string|object $nameOrInstance The class or object to share
      */
-    public function share($nameOrInstance)
+    public function share(string|object $nameOrInstance): static
     {
         if (is_string($nameOrInstance)) {
             $this->shareClass($nameOrInstance);
-        } elseif (is_object($nameOrInstance)) {
-            $this->shareInstance($nameOrInstance);
         } else {
-            throw new ConfigException(sprintf(self::M_SHARE_ARGUMENT, __CLASS__, gettype($nameOrInstance)), self::E_SHARE_ARGUMENT);
+            $this->shareInstance($nameOrInstance);
         }
         return $this;
     }
-    private function shareClass($nameOrInstance)
+    private function shareClass(string $nameOrInstance): void
     {
         list(, $normalizedName) = $this->resolveAlias($nameOrInstance);
-        $this->shares[$normalizedName] = isset($this->shares[$normalizedName]) ? $this->shares[$normalizedName] : null;
+        $this->shares[$normalizedName] ??= null;
     }
-    private function resolveAlias($name)
+    private function resolveAlias(string $name): array
     {
         $normalizedName = $this->normalizeName($name);
         if (isset($this->aliases[$normalizedName])) {
             $name = $this->aliases[$normalizedName];
             $normalizedName = $this->normalizeName($name);
         }
-        return array($name, $normalizedName);
+        return [$name, $normalizedName];
     }
-    private function shareInstance($obj)
+    private function shareInstance(object $obj): void
     {
-        $normalizedName = $this->normalizeName(get_class($obj));
+        $normalizedName = $this->normalizeName($obj::class);
         if (isset($this->aliases[$normalizedName])) {
             // You cannot share an instance of a class name that is already aliased
             throw new ConfigException(sprintf(self::M_ALIASED_CANNOT_SHARE, $normalizedName, $this->aliases[$normalizedName]), self::E_ALIASED_CANNOT_SHARE);
+        }
+        $shared = $this->shares[$normalizedName] ?? null;
+        if ($shared !== null && $shared !== $obj) {
+            throw new ConfigException(sprintf(self::M_DOUBLE_SHARE, $obj::class), self::E_DOUBLE_SHARE);
         }
         $this->shares[$normalizedName] = $obj;
     }
@@ -168,20 +175,19 @@ class Injector
      *
      * @param string $name
      * @param mixed $callableOrMethodStr Any callable or provisionable invokable method
-     * @throws InjectionException if $callableOrMethodStr is not a callable.
-     *                            See https://github.com/rdlowrey/auryn#injecting-for-execution
-     * @return self
+     * @throws ConfigException if $callableOrMethodStr is not a callable.
+     *                         See https://github.com/rdlowrey/auryn#injecting-for-execution
      */
-    public function prepare($name, $callableOrMethodStr)
+    public function prepare(string $name, mixed $callableOrMethodStr): static
     {
         if ($this->isExecutable($callableOrMethodStr) === \false) {
-            throw InjectionException::fromInvalidCallable($this->inProgressMakes, $callableOrMethodStr);
+            throw ConfigException::fromInvalidCallable($callableOrMethodStr);
         }
-        list(, $normalizedName) = $this->resolveAlias($name);
+        [, $normalizedName] = $this->resolveAlias($name);
         $this->prepares[$normalizedName] = $callableOrMethodStr;
         return $this;
     }
-    private function isExecutable($exe)
+    private function isExecutable(mixed $exe): bool
     {
         if (is_callable($exe)) {
             return \true;
@@ -201,9 +207,8 @@ class Injector
      * @param string $name
      * @param mixed $callableOrMethodStr Any callable or provisionable invokable method
      * @throws ConfigException if $callableOrMethodStr is not a callable.
-     * @return self
      */
-    public function delegate($name, $callableOrMethodStr)
+    public function delegate(string $name, mixed $callableOrMethodStr): static
     {
         if (!$this->isExecutable($callableOrMethodStr)) {
             $this->generateInvalidCallableError($callableOrMethodStr);
@@ -221,14 +226,14 @@ class Injector
      * @param int $typeFilter A bitmask of Injector::* type constant flags
      * @return array
      */
-    public function inspect($nameFilter = null, $typeFilter = null)
+    public function inspect(?string $nameFilter = null, ?int $typeFilter = null): array
     {
-        $result = array();
+        $result = [];
         $name = $nameFilter ? $this->normalizeName($nameFilter) : null;
         if (empty($typeFilter)) {
             $typeFilter = self::I_ALL;
         }
-        $types = array(self::I_BINDINGS => "classDefinitions", self::I_DELEGATES => "delegates", self::I_PREPARES => "prepares", self::I_ALIASES => "aliases", self::I_SHARES => "shares");
+        $types = [self::I_BINDINGS => "classDefinitions", self::I_DELEGATES => "delegates", self::I_PREPARES => "prepares", self::I_ALIASES => "aliases", self::I_SHARES => "shares"];
         foreach ($types as $type => $source) {
             if ($typeFilter & $type) {
                 $result[$type] = $this->filter($this->{$source}, $name);
@@ -236,31 +241,29 @@ class Injector
         }
         return $result;
     }
-    private function filter($source, $name)
+    private function filter(array $source, ?string $name): array
     {
         if (empty($name)) {
             return $source;
         } elseif (array_key_exists($name, $source)) {
-            return array($name => $source[$name]);
+            return [$name => $source[$name]];
         } else {
-            return array();
+            return [];
         }
     }
     /**
      * Proxy the specified class across the Injector context.
      *
      * @param string $name The class to proxy
-     *
-     * @param $callableOrMethodStr
-     * @return Injector
+     * @param mixed $callableOrMethodStr Any callable or provisionable invokable method
      * @throws ConfigException
      */
-    public function proxy(string $name, $callableOrMethodStr)
+    public function proxy(string $name, mixed $callableOrMethodStr): static
     {
         if (!$this->isExecutable($callableOrMethodStr)) {
             $this->generateInvalidCallableError($callableOrMethodStr);
         }
-        list($className, $normalizedName) = $this->resolveAlias($name);
+        [$className, $normalizedName] = $this->resolveAlias($name);
         $this->proxies[$normalizedName] = $callableOrMethodStr;
         return $this;
     }
@@ -272,9 +275,10 @@ class Injector
      * @throws InjectionException if a cyclic gets detected when provisioning
      * @return mixed
      */
-    public function make($name, array $args = array())
+    public function make(string $name, array|Arguments $args = []): mixed
     {
-        list($className, $normalizedClass) = $this->resolveAlias($name);
+        $args = $args instanceof Arguments ? $args->toArray() : $args;
+        [$className, $normalizedClass] = $this->resolveAlias($name);
         if (isset($this->inProgressMakes[$normalizedClass])) {
             throw new InjectionException($this->inProgressMakes, sprintf(self::M_CYCLIC_DEPENDENCY, $className), self::E_CYCLIC_DEPENDENCY);
         }
@@ -291,7 +295,8 @@ class Injector
                 $executable = $this->buildExecutable($this->delegates[$normalizedClass]);
                 $reflectionFunction = $executable->getCallableReflection();
                 $args = $this->provisionFuncArgs($reflectionFunction, $args, null, $className);
-                $obj = call_user_func_array(array($executable, '__invoke'), $args);
+                $obj = call_user_func_array($executable->__invoke(...), $args);
+                $this->assertDelegateResultType($obj, $className);
             } elseif (isset($this->proxies[$normalizedClass])) {
                 if (isset($this->prepares[$normalizedClass])) {
                     $this->preparesProxy[$normalizedClass] = $this->prepares[$normalizedClass];
@@ -314,9 +319,7 @@ class Injector
     }
     private function resolveProxy(string $className, string $normalizedClass, array $args)
     {
-        $callback = function () use ($className, $normalizedClass, $args) {
-            return $this->buildWrappedObject($className, $normalizedClass, $args);
-        };
+        $callback = fn() => $this->buildWrappedObject($className, $normalizedClass, $args);
         $proxy = $this->proxies[$normalizedClass];
         return $proxy($className, $callback);
     }
@@ -327,7 +330,7 @@ class Injector
      * @return mixed|object
      * @throws InjectionException
      */
-    private function buildWrappedObject($className, $normalizedClass, array $args)
+    private function buildWrappedObject(string $className, string $normalizedClass, array $args): mixed
     {
         $wrappedObject = $this->provisionInstance($className, $normalizedClass, $args);
         if (isset($this->preparesProxy[$normalizedClass])) {
@@ -335,20 +338,23 @@ class Injector
         }
         return $this->prepareInstance($wrappedObject, $normalizedClass);
     }
-    private function provisionInstance($className, $normalizedClass, array $definition)
+    private function provisionInstance(string $className, string $normalizedClass, array $definition): object
     {
         try {
             $ctor = $this->reflector->getCtor($className);
             if (!$ctor) {
+                $this->assertDefinitionKeysMatch($this->mergeClassDefinition($normalizedClass, $definition), [], $className . '::__construct');
                 $obj = $this->instantiateWithoutCtorParams($className);
             } elseif (!$ctor->isPublic()) {
                 throw new InjectionException($this->inProgressMakes, sprintf(self::M_NON_PUBLIC_CONSTRUCTOR, $className), self::E_NON_PUBLIC_CONSTRUCTOR);
             } elseif ($ctorParams = $this->reflector->getCtorParams($className)) {
                 $reflClass = $this->reflector->getClass($className);
-                $definition = isset($this->classDefinitions[$normalizedClass]) ? array_replace($this->classDefinitions[$normalizedClass], $definition) : $definition;
+                $definition = $this->mergeClassDefinition($normalizedClass, $definition);
+                $this->assertDefinitionKeysMatch($definition, $ctorParams, $className . '::__construct');
                 $args = $this->provisionFuncArgs($ctor, $definition, $ctorParams, $className);
                 $obj = $reflClass->newInstanceArgs($args);
             } else {
+                $this->assertDefinitionKeysMatch($this->mergeClassDefinition($normalizedClass, $definition), [], $className . '::__construct');
                 $obj = $this->instantiateWithoutCtorParams($className);
             }
             return $obj;
@@ -356,7 +362,42 @@ class Injector
             throw new InjectionException($this->inProgressMakes, sprintf(self::M_MAKE_FAILURE, $className, $e->getMessage()), self::E_MAKE_FAILURE, $e);
         }
     }
-    private function instantiateWithoutCtorParams($className)
+    private function mergeClassDefinition(string $normalizedClass, array $definition): array
+    {
+        return isset($this->classDefinitions[$normalizedClass]) ? array_replace($this->classDefinitions[$normalizedClass], $definition) : $definition;
+    }
+    /**
+     * Every definition key must target a parameter, by position or by name with an optional prefix,
+     * so a typo is reported instead of silently ignored.
+     *
+     * @param list<\ReflectionParameter> $reflParams
+     */
+    private function assertDefinitionKeysMatch(array $definition, array $reflParams, string $functionName): void
+    {
+        foreach (array_keys($definition) as $key) {
+            if ($this->keyTargetsAParameter($key, $reflParams)) {
+                continue;
+            }
+            throw new InjectionException($this->inProgressMakes, sprintf(self::M_UNKNOWN_DEFINITION_KEY, $functionName, $key), self::E_UNKNOWN_DEFINITION_KEY);
+        }
+    }
+    /**
+     * @param list<\ReflectionParameter> $reflParams
+     */
+    private function keyTargetsAParameter(int|string $key, array $reflParams): bool
+    {
+        if (is_int($key)) {
+            return $key < count($reflParams) || $reflParams !== [] && end($reflParams)->isVariadic();
+        }
+        $name = in_array($key[0] ?? '', [self::A_RAW, self::A_DELEGATE, self::A_DEFINE], \true) ? substr($key, 1) : $key;
+        foreach ($reflParams as $reflParam) {
+            if ($reflParam->name === $name) {
+                return \true;
+            }
+        }
+        return \false;
+    }
+    private function instantiateWithoutCtorParams(string $className): object
     {
         $reflClass = $this->reflector->getClass($className);
         if (!$reflClass->isInstantiable()) {
@@ -365,54 +406,84 @@ class Injector
         }
         return new $className();
     }
-    private function provisionFuncArgs(\ReflectionFunctionAbstract $reflFunc, array $definition, ?array $reflParams = null, $className = null)
+    private function provisionFuncArgs(\ReflectionFunctionAbstract $reflFunc, array $definition, ?array $reflParams = null, ?string $className = null): array
     {
-        $args = array();
+        $args = [];
         // @TODO store this in ReflectionStorage
-        if (!isset($reflParams)) {
-            $reflParams = $reflFunc->getParameters();
-        }
+        $reflParams ??= $reflFunc->getParameters();
         foreach ($reflParams as $i => $reflParam) {
             $name = $reflParam->name;
+            if ($reflParam->isVariadic() && $this->hasVariadicDefinition($definition, $name)) {
+                // a variadic parameter is always the last one, its definition is the list of arguments
+                return [...$args, ...$this->buildVariadicArgs($definition, $name)];
+            }
             if (isset($definition[$i]) || array_key_exists($i, $definition)) {
                 // indexed arguments take precedence over named parameters
                 $arg = $definition[$i];
             } elseif (isset($definition[$name]) || array_key_exists($name, $definition)) {
                 // interpret the param as a class name to be instantiated
                 $arg = $this->make($definition[$name]);
-            } elseif (($prefix = self::A_RAW . $name) && (isset($definition[$prefix]) || array_key_exists($prefix, $definition))) {
+            } elseif (array_key_exists(self::A_RAW . $name, $definition)) {
                 // interpret the param as a raw value to be injected
-                $arg = $definition[$prefix];
-            } elseif (($prefix = self::A_DELEGATE . $name) && isset($definition[$prefix])) {
+                $arg = $definition[self::A_RAW . $name];
+            } elseif (isset($definition[self::A_DELEGATE . $name])) {
                 // interpret the param as an invokable delegate
-                $arg = $this->buildArgFromDelegate($name, $definition[$prefix]);
-            } elseif (($prefix = self::A_DEFINE . $name) && isset($definition[$prefix])) {
+                $arg = $this->buildArgFromDelegate($name, $definition[self::A_DELEGATE . $name]);
+            } elseif (isset($definition[self::A_DEFINE . $name])) {
                 // interpret the param as a class definition
-                $arg = $this->buildArgFromParamDefineArr($definition[$prefix]);
+                $arg = $this->buildArgFromParamDefineArr($definition[self::A_DEFINE . $name]);
             } elseif (!$arg = $this->buildArgFromTypeHint($reflFunc, $reflParam)) {
                 $arg = $this->buildArgFromReflParam($reflParam, $className);
-                if ($arg === null && \PHP_VERSION_ID >= 50600 && $reflParam->isVariadic()) {
-                    // buildArgFromReflParam might return null in case the parameter is optional
-                    // in case of variadics, the parameter is optional, but null might not be allowed
-                    continue;
+                if ($arg === null && $this->isOmittableParameter($reflParam)) {
+                    // Variadics and optional parameters without a reflectable default value
+                    // (internal classes, see https://github.com/rdlowrey/auryn/issues/129)
+                    // might not accept null: stop here, the following parameters are optional too.
+                    break;
                 }
             }
             $args[] = $arg;
         }
         return $args;
     }
-    private function buildArgFromParamDefineArr($definition)
+    private function hasVariadicDefinition(array $definition, string $name): bool
+    {
+        return array_key_exists($name, $definition) || array_key_exists(self::A_RAW . $name, $definition) || isset($definition[self::A_DELEGATE . $name]);
+    }
+    /**
+     * Class names are made by the injector, raw values and delegate results are used as they are.
+     * A single value is a list of one, the keys are ignored.
+     */
+    private function buildVariadicArgs(array $definition, string $name): array
+    {
+        if (array_key_exists($name, $definition)) {
+            return array_map($this->make(...), array_values((array) $definition[$name]));
+        }
+        if (array_key_exists(self::A_RAW . $name, $definition)) {
+            return $this->toArgumentList($definition[self::A_RAW . $name]);
+        }
+        return $this->toArgumentList($this->buildArgFromDelegate($name, $definition[self::A_DELEGATE . $name]));
+    }
+    private function toArgumentList(mixed $value): array
+    {
+        return is_array($value) ? array_values($value) : [$value];
+    }
+    private function isOmittableParameter(\ReflectionParameter $reflParam): bool
+    {
+        return $reflParam->isVariadic() || $reflParam->isOptional() && !$reflParam->isDefaultValueAvailable();
+    }
+    private function buildArgFromParamDefineArr(mixed $definition): mixed
     {
         if (!is_array($definition)) {
-            throw new InjectionException($this->inProgressMakes);
+            throw new InjectionException($this->inProgressMakes, sprintf(self::M_INVALID_DEFINE_ARGUMENT_NOT_ARRAY, get_debug_type($definition)), self::E_INVALID_DEFINE_ARGUMENT_NOT_ARRAY);
         }
-        if (!isset($definition[0], $definition[1])) {
-            throw new InjectionException($this->inProgressMakes);
+        $missingKeys = array_diff([0, 1], array_keys(array_filter($definition, static fn($value) => $value !== null)));
+        if ($missingKeys !== []) {
+            throw new InjectionException($this->inProgressMakes, sprintf(self::M_INVALID_DEFINE_ARGUMENT_BAD_KEYS, implode(' ', array_map(static fn(int $key) => "array key {$key} not set", $missingKeys))), self::E_INVALID_DEFINE_ARGUMENT_BAD_KEYS);
         }
-        list($class, $definition) = $definition;
+        [$class, $definition] = $definition;
         return $this->make($class, $definition);
     }
-    private function buildArgFromDelegate($paramName, $callableOrMethodStr)
+    private function buildArgFromDelegate(string $paramName, mixed $callableOrMethodStr): mixed
     {
         if ($this->isExecutable($callableOrMethodStr) === \false) {
             throw InjectionException::fromInvalidCallable($this->inProgressMakes, $callableOrMethodStr);
@@ -420,15 +491,16 @@ class Injector
         $executable = $this->buildExecutable($callableOrMethodStr);
         return $executable($paramName, $this);
     }
-    private function buildArgFromTypeHint(\ReflectionFunctionAbstract $reflFunc, \ReflectionParameter $reflParam)
+    private function buildArgFromTypeHint(\ReflectionFunctionAbstract $reflFunc, \ReflectionParameter $reflParam): mixed
     {
         $typeHint = $this->reflector->getParamTypeHint($reflFunc, $reflParam);
         if (!$typeHint) {
             $obj = null;
         } elseif ($reflParam->isDefaultValueAvailable()) {
             $normalizedName = $this->normalizeName($typeHint);
-            // Injector has been told explicitly how to make this type
-            if (isset($this->aliases[$normalizedName]) || isset($this->delegates[$normalizedName]) || isset($this->shares[$normalizedName])) {
+            // Injector has been told explicitly how to make this type.
+            // A type shared by name only is stored as null until it is made, so isset() would miss it.
+            if (isset($this->aliases[$normalizedName]) || isset($this->delegates[$normalizedName]) || array_key_exists($normalizedName, $this->shares)) {
                 $obj = $this->make($typeHint);
             } else {
                 $obj = $reflParam->getDefaultValue();
@@ -438,7 +510,7 @@ class Injector
         }
         return $obj;
     }
-    private function buildArgFromReflParam(\ReflectionParameter $reflParam, $className = null)
+    private function buildArgFromReflParam(\ReflectionParameter $reflParam, ?string $className = null): mixed
     {
         if (array_key_exists($reflParam->name, $this->paramDefinitions)) {
             $arg = $this->paramDefinitions[$reflParam->name];
@@ -458,7 +530,18 @@ class Injector
         }
         return $arg;
     }
-    private function prepareInstance($obj, $normalizedClass)
+    /**
+     * A delegate must return an instance of the requested type, any other object is a configuration error.
+     * Non objects are reported by prepareInstance().
+     */
+    private function assertDelegateResultType(mixed $obj, string $className): void
+    {
+        if (!is_object($obj) || $obj instanceof $className) {
+            return;
+        }
+        throw new InjectionException($this->inProgressMakes, sprintf(self::M_MAKING_FAILED_WRONG_TYPE, $className, $obj::class), self::E_MAKING_FAILED);
+    }
+    private function prepareInstance(mixed $obj, string $normalizedClass): mixed
     {
         if (isset($this->prepares[$normalizedClass])) {
             $prepare = $this->prepares[$normalizedClass];
@@ -479,7 +562,7 @@ class Injector
         if (empty($interfaces)) {
             return $obj;
         }
-        $interfaces = array_flip(array_map(array($this, 'normalizeName'), $interfaces));
+        $interfaces = array_flip(array_map($this->normalizeName(...), $interfaces));
         $prepares = array_intersect_key($this->prepares, $interfaces);
         foreach ($prepares as $interfaceName => $prepare) {
             $executable = $this->buildExecutable($prepare);
@@ -498,12 +581,18 @@ class Injector
      * @throws \Auryn\InjectionException
      * @return mixed Returns the invocation result returned from calling the generated executable
      */
-    public function execute($callableOrMethodStr, array $args = array())
+    public function execute(mixed $callableOrMethodStr, array|Arguments $args = []): mixed
     {
-        list($reflFunc, $invocationObj) = $this->buildExecutableStruct($callableOrMethodStr);
+        $args = $args instanceof Arguments ? $args->toArray() : $args;
+        [$reflFunc, $invocationObj] = $this->buildExecutableStruct($callableOrMethodStr);
         $executable = new Executable($reflFunc, $invocationObj);
-        $args = $this->provisionFuncArgs($reflFunc, $args, null, $invocationObj === null ? null : get_class($invocationObj));
-        return call_user_func_array(array($executable, '__invoke'), $args);
+        $this->assertDefinitionKeysMatch($args, $reflFunc->getParameters(), $this->functionName($reflFunc));
+        $args = $this->provisionFuncArgs($reflFunc, $args, null, $invocationObj === null ? null : $invocationObj::class);
+        return call_user_func_array($executable->__invoke(...), $args);
+    }
+    private function functionName(\ReflectionFunctionAbstract $reflFunc): string
+    {
+        return $reflFunc instanceof \ReflectionMethod ? $reflFunc->class . '::' . $reflFunc->name : $reflFunc->name;
     }
     /**
      * Provision an Executable instance from any valid callable or class::method string
@@ -511,26 +600,26 @@ class Injector
      * @param mixed $callableOrMethodStr A valid PHP callable or a provisionable ClassName::methodName string
      * @return \Auryn\Executable
      */
-    public function buildExecutable($callableOrMethodStr)
+    public function buildExecutable(mixed $callableOrMethodStr): Executable
     {
         try {
-            list($reflFunc, $invocationObj) = $this->buildExecutableStruct($callableOrMethodStr);
+            [$reflFunc, $invocationObj] = $this->buildExecutableStruct($callableOrMethodStr);
         } catch (\ReflectionException $e) {
             throw InjectionException::fromInvalidCallable($this->inProgressMakes, $callableOrMethodStr, $e);
         }
         return new Executable($reflFunc, $invocationObj);
     }
-    private function buildExecutableStruct($callableOrMethodStr)
+    private function buildExecutableStruct(mixed $callableOrMethodStr): array
     {
         if (is_string($callableOrMethodStr)) {
             $executableStruct = $this->buildExecutableStructFromString($callableOrMethodStr);
         } elseif ($callableOrMethodStr instanceof \Closure) {
             $callableRefl = new \ReflectionFunction($callableOrMethodStr);
-            $executableStruct = array($callableRefl, null);
+            $executableStruct = [$callableRefl, null];
         } elseif (is_object($callableOrMethodStr) && is_callable($callableOrMethodStr)) {
             $invocationObj = $callableOrMethodStr;
             $callableRefl = $this->reflector->getMethod($invocationObj, '__invoke');
-            $executableStruct = array($callableRefl, $invocationObj);
+            $executableStruct = [$callableRefl, $invocationObj];
         } elseif (is_array($callableOrMethodStr) && isset($callableOrMethodStr[0], $callableOrMethodStr[1]) && count($callableOrMethodStr) === 2) {
             $executableStruct = $this->buildExecutableStructFromArray($callableOrMethodStr);
         } else {
@@ -538,24 +627,24 @@ class Injector
         }
         return $executableStruct;
     }
-    private function buildExecutableStructFromString($stringExecutable)
+    private function buildExecutableStructFromString(string $stringExecutable): array
     {
         if (function_exists($stringExecutable)) {
             $callableRefl = $this->reflector->getFunction($stringExecutable);
-            $executableStruct = array($callableRefl, null);
+            $executableStruct = [$callableRefl, null];
         } elseif (method_exists($stringExecutable, '__invoke')) {
             $invocationObj = $this->make($stringExecutable);
             $callableRefl = $this->reflector->getMethod($invocationObj, '__invoke');
-            $executableStruct = array($callableRefl, $invocationObj);
-        } elseif (strpos($stringExecutable, '::') !== \false) {
-            list($class, $method) = explode('::', $stringExecutable, 2);
+            $executableStruct = [$callableRefl, $invocationObj];
+        } elseif (str_contains($stringExecutable, '::')) {
+            [$class, $method] = explode('::', $stringExecutable, 2);
             $executableStruct = $this->buildStringClassMethodCallable($class, $method);
         } else {
             throw InjectionException::fromInvalidCallable($this->inProgressMakes, $stringExecutable);
         }
         return $executableStruct;
     }
-    private function buildStringClassMethodCallable($class, $method)
+    private function buildStringClassMethodCallable(string $class, string $method): array
     {
         $relativeStaticMethodStartPos = strpos($method, 'parent::');
         if ($relativeStaticMethodStartPos === 0) {
@@ -563,24 +652,24 @@ class Injector
             $class = $childReflection->getParentClass()->name;
             $method = substr($method, $relativeStaticMethodStartPos + 8);
         }
-        list($className, $normalizedClass) = $this->resolveAlias($class);
+        [$className, $normalizedClass] = $this->resolveAlias($class);
         $reflectionMethod = $this->reflector->getMethod($className, $method);
         if ($reflectionMethod->isStatic()) {
-            return array($reflectionMethod, null);
+            return [$reflectionMethod, null];
         }
         $instance = $this->make($className);
         // If the class was delegated, the instance may not be of the type
         // $class but some other type. We need to get the reflection on the
         // actual class to be able to call the method correctly.
         $reflectionMethod = $this->reflector->getMethod($instance, $method);
-        return array($reflectionMethod, $instance);
+        return [$reflectionMethod, $instance];
     }
-    private function buildExecutableStructFromArray($arrayExecutable)
+    private function buildExecutableStructFromArray(array $arrayExecutable): array
     {
-        list($classOrObj, $method) = $arrayExecutable;
+        [$classOrObj, $method] = $arrayExecutable;
         if (is_object($classOrObj) && method_exists($classOrObj, $method)) {
             $callableRefl = $this->reflector->getMethod($classOrObj, $method);
-            $executableStruct = array($callableRefl, $classOrObj);
+            $executableStruct = [$callableRefl, $classOrObj];
         } elseif (is_string($classOrObj)) {
             $executableStruct = $this->buildStringClassMethodCallable($classOrObj, $method);
         } else {
@@ -593,7 +682,7 @@ class Injector
      *
      * @throws ConfigException
      */
-    private function generateInvalidCallableError($callableOrMethodStr)
+    private function generateInvalidCallableError(mixed $callableOrMethodStr): never
     {
         $errorDetail = '';
         if (is_string($callableOrMethodStr)) {
@@ -603,6 +692,6 @@ class Injector
                 $errorDetail = " but received ['" . $callableOrMethodStr[0] . "', '" . $callableOrMethodStr[1] . "']";
             }
         }
-        throw new ConfigException(sprintf(self::M_DELEGATE_ARGUMENT, __CLASS__, $errorDetail), self::E_DELEGATE_ARGUMENT);
+        throw new ConfigException(sprintf(self::M_DELEGATE_ARGUMENT, self::class, $errorDetail), self::E_DELEGATE_ARGUMENT);
     }
 }

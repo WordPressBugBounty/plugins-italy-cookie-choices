@@ -10,6 +10,7 @@ use ItalyCookieChoices\Settings\UI\SettingsPage;
 use ItalyCookieChoices\Settings\UI\SettingsTab;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\AssetLoader;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\BuildMetadataFile;
+use ItalyCookieChoices\Vendor\ItalyStrap\Asset\EventName;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\Handle;
 use ItalyCookieChoices\Vendor\ItalyStrap\Asset\Style;
 use ItalyCookieChoices\Vendor\ItalyStrap\Config\Config;
@@ -52,7 +53,7 @@ final readonly class DashboardWidget implements SubscriberInterface
     public function getSubscribedEvents(): iterable
     {
         yield 'wp_dashboard_setup' => 'register';
-        yield 'admin_enqueue_scripts' => 'enqueue';
+        yield EventName::ADMIN => 'enqueue';
     }
 
     public function register(): void
